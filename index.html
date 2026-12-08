@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111114">
+<meta name="description" content="BURMALDA GAMES — независимая игровая студия.">
+<title>BURMALDA GAMES — независимая игровая студия</title>
+<style>
+:root{--bg:#101014;--panel:#19191f;--panel2:#202027;--text:#f7f4ed;--muted:#aaa7a0;--gold:#f3b52b;--red:#ed3344;--line:#ffffff18;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:9;background:#101014eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:950;letter-spacing:.13em}.brand img{width:43px;height:43px;object-fit:contain}
+.links{display:flex;gap:27px;color:#c5c1b9;font-size:14px}.links a:hover{color:var(--gold)}
+.lang{border:1px solid #ffffff30;color:var(--text);background:transparent;border-radius:7px;padding:8px 13px;font-weight:800;cursor:pointer}
+.hero{position:relative;overflow:hidden;padding:74px 0 82px;background:radial-gradient(ellipse at 75% 45%,#55371b55,transparent 35%),linear-gradient(115deg,#101014 45%,#17151a)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(transparent 95%,#fff 96%),linear-gradient(90deg,transparent 95%,#fff 96%);background-size:46px 46px;mask-image:linear-gradient(90deg,transparent,#000)}
+.heroGrid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.22em;color:var(--gold);font-weight:900}
+h1{font-size:clamp(54px,8vw,100px);line-height:.86;letter-spacing:-.075em;margin:19px 0 23px;font-weight:1000}
+h1 span{color:var(--gold)}.lead{max-width:620px;font-size:19px;color:#c4c0b9;margin:0 0 28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:8px;font-weight:850;border:1px solid #ffffff35}
+.primary{background:var(--gold);border-color:var(--gold);color:#17130a}.secondary:hover{border-color:var(--gold);color:var(--gold)}
+.mascot{display:flex;justify-content:center;align-items:center;min-height:360px}.mascot img{width:min(100%,480px);max-height:430px;object-fit:contain;filter:drop-shadow(0 20px 45px #000b)}
+.heroTag{margin-top:27px;color:#817d77;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+section{padding:76px 0;border-top:1px solid var(--line)}.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}
+h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.055em;line-height:1.05;margin:8px 0 0}
+.note{max-width:430px;color:var(--muted);margin:0}
+.aboutGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:27px}
+.panel p{color:#c0bcb5}.facts{display:grid;gap:12px}.fact{background:var(--panel2);padding:17px;border-radius:10px}.fact b{display:block;color:var(--gold);font-size:13px;letter-spacing:.1em;text-transform:uppercase}.fact span{color:#d5d1c9;font-size:14px}
+.project{display:grid;grid-template-columns:.95fr 1.05fr;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.projectArt{min-height:330px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 40%,#5a3b18,#242027 58%,#17171c)}
+.projectArt:before{content:"";position:absolute;width:250px;height:250px;border:1px solid #f3b52b70;border-radius:50%;box-shadow:0 0 0 25px #f3b52b0b,0 0 0 55px #f3b52b08}
+.projectArt strong{position:relative;text-align:center;font-size:30px;line-height:1.05;letter-spacing:-.04em;text-shadow:0 4px 20px #000}
+.projectInfo{padding:32px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.status{color:#17130a;background:var(--gold);padding:5px 11px;border-radius:4px;font-size:11px;font-weight:950;letter-spacing:.1em;text-transform:uppercase}
+h3{font-size:30px;letter-spacing:-.045em;margin:14px 0 8px}.projectInfo p{color:#bcb8b1;margin:0 0 20px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.tag{border:1px solid #ffffff26;border-radius:30px;padding:4px 11px;font-size:12px;color:#c5c1b9}
+.disabled{border:1px dashed #ffffff35;background:#ffffff08;color:#8f8b85;padding:11px 14px;border-radius:7px;font-size:13px;font-weight:800}
+.newsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.newsCard{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:23px;min-height:190px}
+.date{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:900}.newsCard h3{font-size:19px;margin:12px 0 8px}.newsCard p{font-size:14px;color:var(--muted);margin:0}
+.contactBox{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:31px;border:1px solid #f3b52b55;border-radius:14px;background:linear-gradient(110deg,#282017,#19191f)}
+.contactBox p{color:var(--muted);margin:8px 0 0}
+footer{padding:28px 0;color:#817d77;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){.links{display:none}.heroGrid,.aboutGrid,.project{grid-template-columns:1fr}.hero{padding:55px 0}.mascot{min-height:260px;grid-row:1}.mascot img{max-height:300px;width:75%}.sectionHead{display:block}.note{margin-top:13px}.newsGrid{grid-template-columns:1fr}.projectArt{min-height:240px}.contactBox{display:block}.contactBox .btn{margin-top:18px}}
+</style></head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top"><img src="assets/studio-mascot.webp" alt=""><span>BURMALDA GAMES</span></a>
+<nav class="links"><a href="#about" data-t="navAbout">О студии</a><a href="#projects" data-t="navProjects">Проекты</a><a href="#news" data-t="navNews">Новости</a><a href="#contact" data-t="navContact">Контакты</a></nav>
+<button class="lang" id="lang">EN</button></div></header>
+<main id="top">
+<div class="hero"><div class="wrap heroGrid"><div>
+<div class="eyebrow" data-t="eyebrow">Независимая игровая студия</div>
+<h1>BURMALDA<br><span>GAMES.</span></h1>
+<p class="lead" data-t="hero">Создаю собственные игровые миры, необычных персонажей и истории. Это маленькая студия с большими планами.</p>
+<div class="actions"><a class="btn primary" href="#projects" data-t="view">Наши проекты</a><a class="btn secondary" href="#about" data-t="aboutBtn">О студии</a></div>
+<div class="heroTag">INDEPENDENT • CREATIVE • GAME DEVELOPMENT</div>
+</div><div class="mascot"><img src="assets/studio-mascot.webp" alt="Маскот BURMALDA GAMES — рыцарь в золотом шлеме"></div></div></div>
+<section id="about"><div class="wrap"><div class="sectionHead"><div><div class="eyebrow" data-t="aboutEyebrow">Кто мы</div><h2 data-t="aboutTitle">О студии</h2></div><p class="note" data-t="aboutNote">Независимая разработка, эксперименты и желание создавать собственные игры.</p></div>
+<div class="aboutGrid"><div class="panel"><p data-t="about1">Привет! Я начинающий разработчик из России. Мне интересны игры, программирование, технологии и создание игровых миров.</p><p data-t="about2">BURMALDA GAMES — моя небольшая авторская студия. Я учусь, пробую новые идеи и постепенно превращаю их в настоящие проекты.</p><p data-t="about3">Сейчас главное — закончить первый большой проект и показать его игрокам.</p></div>
+<div class="facts"><div class="fact"><b data-t="fact01">Основатель</b><span data-t="fact1">Независимый разработчик</span></div><div class="fact"><b data-t="fact02">Страна</b><span data-t="fact2">Россия</span></div><div class="fact"><b data-t="fact03">Фокус</b><span data-t="fact3">Игры · программирование · творчество</span></div></div></div></div></section>
+<section id="projects"><div class="wrap"><div class="sectionHead"><div><div class="eyebrow" data-t="projectsEyebrow">Создаём сейчас</div><h2 data-t="projectsTitle">Проекты</h2></div><p class="note" data-t="projectsNote">Здесь будут появляться новые игры, скриншоты и материалы разработки.</p></div>
+<article class="project"><div class="projectArt"><strong>DRUNIGHTLY<br><span style="color:var(--gold)">CHONOR</span></strong></div><div class="projectInfo"><span class="status" data-t="status">В разработке</span><h3>Drunightly Chonor</h3><p data-t="project">Мемная стратегия в собственной вселенной Друнофоджия. Собирай армию, открывай новые возможности и проходи кампанию с уникальными сезонами и персонажами.</p><div class="tags"><span class="tag" data-t="tagStrategy">Стратегия</span><span class="tag">2D</span><span class="tag" data-t="tagCampaign">Кампания</span></div><span class="disabled" data-t="wishlist">Steam Wishlist — скоро</span></div></article></div></section>
+<section id="news"><div class="wrap"><div class="sectionHead"><div><div class="eyebrow" data-t="newsEyebrow">Последние обновления</div><h2 data-t="newsTitle">Новости</h2></div><p class="note" data-t="newsNote">Следи за тем, как развивается студия и её первый проект.</p></div>
+<div class="newsGrid"><article class="newsCard"><div class="date" data-t="newsLabel1">СТУДИЯ</div><h3 data-t="news1Title">BURMALDA GAMES открывает сайт</h3><p data-t="news1">Теперь у студии есть собственная страница. Впереди — новые материалы и обновления.</p></article><article class="newsCard"><div class="date" data-t="newsLabel2">РАЗРАБОТКА</div><h3>Drunightly Chonor</h3><p data-t="news2">Продолжается работа над игровым миром, визуальным стилем и механиками стратегии.</p></article><article class="newsCard"><div class="date" data-t="newsLabel3">СЛЕДИТЕ ЗА НОВОСТЯМИ</div><h3 data-t="news3Title">Больше впереди</h3><p data-t="news3">Скриншоты, видео и дневники разработки будут добавляться по мере готовности.</p></article></div></div></section>
+<section id="contact"><div class="wrap"><div class="contactBox"><div><div class="eyebrow" data-t="contactEyebrow">На связи</div><h2 data-t="contactTitle">Следи за созданием игры</h2><p data-t="contactText">Ссылки на сообщества и страницы проектов появятся здесь позже.</p></div><a class="btn primary" href="#news" data-t="contactBtn">Читать новости</a></div></div></section>
+</main><footer><div class="wrap foot"><span>© 2026 BURMALDA GAMES</span><span data-t="footer">Независимая игровая студия · Сделано с увлечением</span></div></footer>
+<script>
+const D={
+ru:{navAbout:"О студии",navProjects:"Проекты",navNews:"Новости",navContact:"Контакты",eyebrow:"Независимая игровая студия",hero:"Создаю собственные игровые миры, необычных персонажей и истории. Это маленькая студия с большими планами.",view:"Наши проекты",aboutBtn:"О студии",aboutEyebrow:"Кто мы",aboutTitle:"О студии",aboutNote:"Независимая разработка, эксперименты и желание создавать собственные игры.",about1:"Привет! Я начинающий разработчик из России. Мне интересны игры, программирование, технологии и создание игровых миров.",about2:"BURMALDA GAMES — моя небольшая авторская студия. Я учусь, пробую новые идеи и постепенно превращаю их в настоящие проекты.",about3:"Сейчас главное — закончить первый большой проект и показать его игрокам.",fact01:"Основатель",fact1:"Независимый разработчик",fact02:"Страна",fact2:"Россия",fact03:"Фокус",fact3:"Игры · программирование · творчество",projectsEyebrow:"Создаём сейчас",projectsTitle:"Проекты",projectsNote:"Здесь будут появляться новые игры, скриншоты и материалы разработки.",status:"В разработке",project:"Мемная стратегия в собственной вселенной Друнофоджия. Собирай армию, открывай новые возможности и проходи кампанию с уникальными сезонами и персонажами.",tagStrategy:"Стратегия",tagCampaign:"Кампания",wishlist:"Steam Wishlist — скоро",newsEyebrow:"Последние обновления",newsTitle:"Новости",newsNote:"Следи за тем, как развивается студия и её первый проект.",newsLabel1:"СТУДИЯ",news1Title:"BURMALDA GAMES открывает сайт",news1:"Теперь у студии есть собственная страница. Впереди — новые материалы и обновления.",newsLabel2:"РАЗРАБОТКА",news2:"Продолжается работа над игровым миром, визуальным стилем и механиками стратегии.",newsLabel3:"СЛЕДИТЕ ЗА НОВОСТЯМИ",news3Title:"Больше впереди",news3:"Скриншоты, видео и дневники разработки будут добавляться по мере готовности.",contactEyebrow:"На связи",contactTitle:"Следи за созданием игры",contactText:"Ссылки на сообщества и страницы проектов появятся здесь позже.",contactBtn:"Читать новости",footer:"Независимая игровая студия · Сделано с увлечением"},
+en:{navAbout:"About",navProjects:"Projects",navNews:"News",navContact:"Contact",eyebrow:"Independent game studio",hero:"Creating original game worlds, unusual characters and stories. A small studio with big plans.",view:"Our projects",aboutBtn:"About us",aboutEyebrow:"Who we are",aboutTitle:"About the studio",aboutNote:"Independent development, experimentation and a passion for making original games.",about1:"Hi! I'm an aspiring game developer from Russia. I'm interested in games, programming, technology and building game worlds.",about2:"BURMALDA GAMES is my small independent studio. I'm learning, testing new ideas and gradually turning them into real projects.",about3:"The main goal right now is to finish the first major project and share it with players.",fact01:"Founder",fact1:"Independent developer",fact02:"Based in",fact2:"Russia",fact03:"Focus",fact3:"Games · programming · creativity",projectsEyebrow:"Currently creating",projectsTitle:"Projects",projectsNote:"New games, screenshots and development materials will appear here.",status:"In development",project:"A meme-inspired strategy game set in the original world of Drunofodzhia. Build an army, unlock new possibilities and play through a campaign with unique seasons and characters.",tagStrategy:"Strategy",tagCampaign:"Campaign",wishlist:"Steam Wishlist — coming soon",newsEyebrow:"Latest updates",newsTitle:"News",newsNote:"Follow the studio and its first game's progress.",newsLabel1:"STUDIO",news1Title:"BURMALDA GAMES launches its website",news1:"The studio now has its own home on the web. More updates and materials are on the way.",newsLabel2:"DEVELOPMENT",news2:"Work continues on the game world, visual style and core strategy mechanics.",newsLabel3:"COMING UP",news3Title:"More to come",news3:"Screenshots, videos and development logs will be added as they are ready.",contactEyebrow:"Stay connected",contactTitle:"Follow the game's creation",contactText:"Community and project links will be added here later.",contactBtn:"Read the news",footer:"Independent game studio · Made with passion"}
+};
+let lang="ru";const b=document.getElementById("lang");function setLang(v){lang=v;document.documentElement.lang=v;document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;if(D[v][k])e.textContent=D[v][k]});b.textContent=v==="ru"?"EN":"RU"}b.onclick=()=>setLang(lang==="ru"?"en":"ru");
+</script></body></html>
