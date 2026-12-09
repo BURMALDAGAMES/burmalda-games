@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BURMALDA GAMES — Независимая игровая студия · Drunightly Chonor</title>
+  <meta name="description" content="BURMALDA GAMES — независимая игровая студия. Создаём 2D мемную стратегию Drunightly Chonor во вселенной Друнофоджии." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            stoneBg: '#FAF9F6',
+            cardBorder: '#E5E2DC',
+            ink: '#18181B',
+            amberAccent: '#D97706',
+            amberBright: '#F59E0B',
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(24, 24, 27, 0.04)',
+            hover: '0 14px 36px rgba(217, 119, 6, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #18181B;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .glass-nav {
+      background: rgba(250, 249, 246, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .grid-pattern {
+      background-image: radial-gradient(#D6D3CD 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .mascot-dark-grid {
+      background-color: #16161A;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-zinc-900">
+
+  <!-- ========================================================= -->
+  <!-- НАВИГАЦИЯ (TOP NAVBAR)                                    -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-[#E5E2DC]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Логотип студии -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-zinc-900 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <!-- Мини-эмблема спартанского шлема с красным гребнем -->
+          <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 16C24 10 38 10 40 16L38 22H26L24 16Z" fill="#EF4444"/>
+            <path d="M18 34C18 24.5 24.5 18 32 18C39.5 18 46 24.5 46 34V47C46 49.5 44 51 41.5 51H38V39L32 35L26 39V51H22.5C20 51 18 49.5 18 47V34Z" fill="#F59E0B" stroke="#18181B" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-extrabold tracking-tight text-sm sm:text-base text-zinc-900 leading-none">BURMALDA GAMES</span>
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-amber-700 mt-0.5" data-i18n="nav_sub">Инди-студия</span>
+        </div>
+      </a>
+
+      <!-- Десктопное меню -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-600">
+        <a href="#about" class="hover:text-zinc-900 transition-colors" data-i18n="nav_about">О студии</a>
+        <a href="#game" class="hover:text-zinc-900 transition-colors" data-i18n="nav_game">Drunightly Chonor</a>
+        <a href="#roadmap" class="hover:text-zinc-900 transition-colors" data-i18n="nav_roadmap">Дорожная карта</a>
+        <a href="#news" class="hover:text-zinc-900 transition-colors" data-i18n="nav_news">Новости</a>
+        <a href="#links" class="hover:text-zinc-900 transition-colors" data-i18n="nav_links">Ссылки и контакты</a>
+      </nav>
+
+      <!-- Правые кнопки: язык + мобильное меню -->
+      <div class="flex items-center gap-2">
+        <button id="langToggle" type="button" class="px-3 py-1.5 rounded-xl border border-[#E5E2DC] bg-white hover:border-amber-500 text-xs font-bold text-zinc-800 transition-all shadow-sm cursor-pointer">
+          RU / EN
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Открыть меню" class="md:hidden p-2 rounded-xl border border-[#E5E2DC] bg-white text-zinc-800 hover:bg-zinc-50">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-[#E5E2DC] bg-[#FAF9F6] px-4 py-3 space-y-2">
+      <a href="#about" class="mobile-link block py-2 px-3 rounded-xl text-sm font-medium text-zinc-700 hover:bg-white" data-i18n="nav_about">О студии</a>
+      <a href="#game" class="mobile-link block py-2 px-3 rounded-xl text-sm font-medium text-zinc-700 hover:bg-white" data-i18n="nav_game">Drunightly Chonor</a>
+      <a href="#roadmap" class="mobile-link block py-2 px-3 rounded-xl text-sm font-medium text-zinc-700 hover:bg-white" data-i18n="nav_roadmap">Дорожная карта</a>
+      <a href="#news" class="mobile-link block py-2 px-3 rounded-xl text-sm font-medium text-zinc-700 hover:bg-white" data-i18n="nav_news">Новости</a>
+      <a href="#links" class="mobile-link block py-2 px-3 rounded-xl text-sm font-medium text-zinc-700 hover:bg-white" data-i18n="nav_links">Ссылки и контакты</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ========================================================= -->
+    <!-- HERO SECTION (ГЛАВНЫЙ ЭКРАН)                              -->
+    <!-- ========================================================= -->
+    <section class="relative overflow-hidden border-b border-[#E5E2DC] grid-pattern">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Текстовый блок -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-bold tracking-wider uppercase">
+              <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+              <span data-i18n="hero_eyebrow">НЕЗАВИСИМАЯ ИГРОВАЯ СТУДИЯ · GODOT ENGINE</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-black tracking-tight text-zinc-900 leading-[1.08]">
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-yellow-500 to-red-600">BURMALDA GAMES</span><br />
+              <span class="text-2xl sm:text-4xl lg:text-[2.5rem] font-extrabold text-zinc-900" data-i18n="hero_title_line2">
+                — делаем мемные стратегии и абсурдные игровые миры.
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-zinc-600 max-w-2xl leading-relaxed" data-i18n="hero_sub">
+              Авторская инди-разработка из России без лишнего корпоративного пафоса. Создаём свой первый крупный проект Drunightly Chonor во вселенной Друнофоджии — с тактическими боями, добычей ресурсов и честным мемным юмором.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#game" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-sm shadow-soft transition-all">
+                <span data-i18n="hero_cta_primary">Смотреть Drunightly Chonor</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="#links" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-amber-50 border border-[#E5E2DC] hover:border-amber-300 text-zinc-900 font-semibold text-sm shadow-soft transition-all">
+                <span data-i18n="hero_cta_secondary">Ссылки и сообщества</span>
+              </a>
+            </div>
+
+            <!-- Быстрые факты -->
+            <div class="pt-4 grid grid-cols-3 gap-4 max-w-md border-t border-[#E5E2DC]">
+              <div>
+                <div class="text-lg sm:text-xl font-extrabold text-zinc-900">2D</div>
+                <div class="text-xs text-zinc-500" data-i18n="hero_stat1">Авторская графика</div>
+              </div>
+              <div>
+                <div class="text-lg sm:text-xl font-extrabold text-zinc-900">Godot</div>
+                <div class="text-xs text-zinc-500" data-i18n="hero_stat2">Игровой движок</div>
+              </div>
+              <div>
+                <div class="text-lg sm:text-xl font-extrabold text-amber-600">100%</div>
+                <div class="text-xs text-zinc-500" data-i18n="hero_stat3">Мем-лор Друнофоджии</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Карточка маскота BURMALDA GAMES на тёмном сетчатом фоне -->
+          <div class="lg:col-span-5">
+            <div class="relative bg-white rounded-3xl border border-[#E5E2DC] p-5 sm:p-6 shadow-soft">
+              <div class="flex items-center justify-between mb-3.5">
+                <span class="px-3 py-1 rounded-full bg-zinc-900 text-amber-400 text-[11px] font-bold tracking-wider uppercase">BURMALDA GAMES</span>
+                <span class="px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200/80 text-[11px] font-bold tracking-wider uppercase" data-i18n="mascot_badge">МАСКОТ СТУДИИ</span>
+              </div>
+
+              <!--
+                ИНСТРУКЦИЯ ПО ФАЙЛУ МАСКОТА:
+                Положи свой PNG-файл маскота (воин в золотом шлеме с красным гребнем, щитом Λ и копьём)
+                в папку репозитория по пути: assets/mascot.png
+                Пока файла нет или при локальном открытии сработает аккуратный векторный резерв (#mascot-fallback),
+                а кнопкой снизу можно сразу примерить свой файл прямо в браузере!
+              -->
+              <div class="aspect-[4/3] w-full rounded-2xl mascot-dark-grid border border-zinc-800 flex items-center justify-center p-4 relative overflow-hidden shadow-inner">
+                <img
+                  id="mascot-img"
+                  src="assets/mascot.png"
+                  alt="Маскот BURMALDA GAMES — воин в золотом шлеме с красным гребнем, щитом с лямбдой и копьём"
+                  class="max-h-full max-w-full object-contain drop-shadow-[0_10px_22px_rgba(0,0,0,0.65)]"
+                  onerror="this.style.display='none'; document.getElementById('mascot-fallback').style.display='flex';"
+                />
+
+                <!-- Стилизованный векторный маскот-плейсхолдер на тёмной сетке (щит с Λ, шлем с красным плюмажем, копьё) -->
+                <div id="mascot-fallback" class="hidden w-full h-full items-center justify-center">
+                  <svg class="w-full h-full max-h-56" viewBox="0 0 320 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Маскот BURMALDA GAMES — воин в золотом шлеме с красным гребнем, щитом Λ и копьём">
+                    <!-- Красный гребень (плюмаж) -->
+                    <path d="M138 42C140 20 176 20 178 42L173 56H143L138 42Z" fill="#DC2626" stroke="#18181B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M148 25V46M158 23V46M168 25V46" stroke="#991B1B" stroke-width="2" stroke-linecap="round"/>
+
+                    <!-- Силуэт плеч в тёмной футболке -->
+                    <path d="M104 166C110 144 132 135 158 135C184 135 204 144 210 166V178H104V166Z" fill="#09090B" stroke="#22C55E" stroke-opacity="0.35" stroke-width="2"/>
+
+                    <!-- Лицо в прорези шлема -->
+                    <ellipse cx="158" cy="106" rx="28" ry="33" fill="#8B7E94" stroke="#18181B" stroke-width="3"/>
+                    <!-- Глаза и серьёзный мемный взгляд -->
+                    <circle cx="147" cy="99" r="3.2" fill="#18181B"/>
+                    <circle cx="169" cy="99" r="3.2" fill="#18181B"/>
+                    <path d="M141 93L153 95M175 93L163 95" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M150 120Q158 117 166 120" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+
+                    <!-- Золотой спартанский шлем -->
+                    <path d="M123 92C123 64 138 48 158 48C178 48 193 64 193 92V124C193 130 187 134 181 134H176V96L158 84L140 96V134H135C129 134 123 130 123 124V92Z" fill="url(#goldHelm)" stroke="#18181B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- Налобная кайма с заклёпками -->
+                    <path d="M126 83L158 70L190 83" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="136" cy="77" r="2" fill="#18181B"/>
+                    <circle cx="147" cy="73" r="2" fill="#18181B"/>
+                    <circle cx="169" cy="73" r="2" fill="#18181B"/>
+                    <circle cx="180" cy="77" r="2" fill="#18181B"/>
+
+                    <!-- Круглый щит с красной каймой и символом Λ -->
+                    <g transform="translate(88, 134)">
+                      <circle cx="0" cy="0" r="44" fill="#DC2626" stroke="#18181B" stroke-width="3.5"/>
+                      <circle cx="0" cy="0" r="34" fill="url(#goldShield)" stroke="#18181B" stroke-width="3"/>
+                      <!-- Заклёпки по красной кайме -->
+                      <circle cx="0" cy="-39" r="2" fill="#FDE047"/>
+                      <circle cx="0" cy="39" r="2" fill="#FDE047"/>
+                      <circle cx="-39" cy="0" r="2" fill="#FDE047"/>
+                      <circle cx="39" cy="0" r="2" fill="#FDE047"/>
+                      <circle cx="-27" cy="-27" r="2" fill="#FDE047"/>
+                      <circle cx="27" cy="-27" r="2" fill="#FDE047"/>
+                      <circle cx="-27" cy="27" r="2" fill="#FDE047"/>
+                      <circle cx="27" cy="27" r="2" fill="#FDE047"/>
+                      <!-- Символ Лямбда Λ -->
+                      <path d="M-15 16L0 -17L15 16H8L0 -2L-8 16H-15Z" fill="#92400E" stroke="#18181B" stroke-width="2.2" stroke-linejoin="round"/>
+                    </g>
+
+                    <!-- Копьё справа -->
+                    <g transform="translate(232, 114)">
+                      <!-- Древко -->
+                      <rect x="-4" y="-42" width="8" height="122" rx="2" fill="#78350F" stroke="#18181B" stroke-width="3"/>
+                      <!-- Наконечник -->
+                      <path d="M0 -84L13 -54L8 -42H-8L-13 -54L0 -84Z" fill="url(#goldHelm)" stroke="#18181B" stroke-width="3" stroke-linejoin="round"/>
+                      <line x1="0" y1="-78" x2="0" y2="-44" stroke="#92400E" stroke-width="2"/>
+                      <!-- Пятка копья -->
+                      <path d="M-6 80H6L0 96L-6 80Z" fill="#F59E0B" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/>
+                    </g>
+
+                    <defs>
+                      <linearGradient id="goldHelm" x1="120" y1="48" x2="195" y2="134" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#FDE047"/>
+                        <stop offset="0.55" stop-color="#F59E0B"/>
+                        <stop offset="1" stop-color="#B45309"/>
+                      </linearGradient>
+                      <linearGradient id="goldShield" x1="-34" y1="-34" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#FEF08A"/>
+                        <stop offset="0.5" stop-color="#F59E0B"/>
+                        <stop offset="1" stop-color="#B45309"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="text-sm font-bold text-zinc-900" data-i18n="mascot_title">Маскот BURMALDA GAMES</p>
+                  <p class="text-xs text-zinc-500" data-i18n="mascot_desc">Золотой шлем, щит с Λ и фирменный боевой настрой</p>
+                </div>
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-semibold cursor-pointer transition-colors">
+                  <span data-i18n="mascot_upload">Примерить свой PNG</span>
+                  <input id="mascotFileInput" type="file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- О СТУДИИ (ABOUT STUDIO)                                   -->
+    <!-- ========================================================= -->
+    <section id="about" class="py-16 sm:py-20 border-b border-[#E5E2DC]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-700" data-i18n="about_label">О СТУДИИ</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 mt-2 tracking-tight" data-i18n="about_title">
+            Независимая инди-разработка на Godot с любовью к 2D-стратегиям и мемной подаче
+          </h2>
+          <p class="text-zinc-600 mt-4 leading-relaxed text-sm sm:text-base" data-i18n="about_p1">
+            BURMALDA GAMES — это авторская игровая студия из России, где нет места скучным шаблонам и корпоративной бюрократии. Мы любим классические 2D-стратегии со строительством армии, управлением ресурсами и штурмом вражеских баз — и переосмысляем их через собственный абсурдный юмор.
+          </p>
+          <p class="text-zinc-600 mt-3 leading-relaxed text-sm sm:text-base" data-i18n="about_p2">
+            Сейчас все силы студии направлены на создание вселенной Друнофоджии и игры Drunightly Chonor: от программирования логики отрядов и баланса классов на Godot Engine до отрисовки персонажей и написания сюжетных глав.
+          </p>
+        </div>
+
+        <!-- 4 карточки фактов о студии -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-[#E5E2DC] p-5 shadow-soft">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1" data-i18n="card1_k">Основатель</div>
+            <h3 class="font-bold text-zinc-900 text-base" data-i18n="card1_t">Независимый разработчик</h3>
+            <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed" data-i18n="card1_d">Полный цикл создания игр: код, геймдизайн, лор, монтаж видео и развитие сообщества.</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-[#E5E2DC] p-5 shadow-soft">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1" data-i18n="card2_k">Локация</div>
+            <h3 class="font-bold text-zinc-900 text-base" data-i18n="card2_t">Россия</h3>
+            <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed" data-i18n="card2_d">Локальный культурный код, живые мемы и понятный юмор, переложенные в игровой формат.</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-[#E5E2DC] p-5 shadow-soft">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1" data-i18n="card3_k">Движок</div>
+            <h3 class="font-bold text-zinc-900 text-base">Godot Engine</h3>
+            <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed" data-i18n="card3_d">Лёгкая, отзывчивая архитектура на GDScript с кастомными эффектами боя и мини-картой.</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-[#E5E2DC] p-5 shadow-soft">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1" data-i18n="card4_k">Фокус</div>
+            <h3 class="font-bold text-zinc-900 text-base" data-i18n="card4_t">2D-стратегии · Мем-лор</h3>
+            <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed" data-i18n="card4_d">Авторские миры, тактические стычки «стенка на стенку» и запоминающиеся персонажи.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ГЛАВНЫЙ ПРОЕКТ: DRUNIGHTLY CHONOR                         -->
+    <!-- ========================================================= -->
+    <section id="game" class="py-16 sm:py-20 border-b border-[#E5E2DC] bg-white/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-700" data-i18n="game_label">ГЛАВНЫЙ ПРОЕКТ · ВСЕЛЕННАЯ ДРУНОФОДЖИЯ</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-zinc-900 mt-2 tracking-tight">Drunightly Chonor</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-zinc-900 text-white text-xs font-semibold" data-i18n="tag_genre">2D Мем-стратегия</span>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold" data-i18n="tag_campaign">Вселенная Друнофоджии</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold" data-i18n="tag_status">В активной разработке</span>
+            <span class="px-3 py-1 rounded-full bg-stone-200 text-zinc-800 text-xs font-semibold">Steam Wishlist — скоро</span>
+          </div>
+        </div>
+
+        <!-- Главная карточка игры -->
+        <div class="bg-white rounded-3xl border border-[#E5E2DC] p-6 sm:p-8 lg:p-10 shadow-soft">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Описание лора и геймплея -->
+            <div class="lg:col-span-6 space-y-5">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 leading-snug" data-i18n="game_headline">
+                2D-стратегия в духе классики вроде Stick War: Legacy, но со своим мемным сюжетом и правилами Друнофоджии
+              </h3>
+              <p class="text-sm sm:text-base text-zinc-600 leading-relaxed" data-i18n="game_desc1">
+                В <strong>Drunightly Chonor</strong> ты управляешь армией в мире Друнофоджии: отправляешь рабочих добывать ресурсы, собираешь отряды, вовремя переключаешь тактические стойки и штурмуешь вражескую статую, защищая собственную святыню.
+              </p>
+              <p class="text-sm sm:text-base text-zinc-600 leading-relaxed" data-i18n="game_desc2">
+                Каждая глава кампании сталкивает тебя с абсурдными фракциями и необычными условиями боя. Победит не тот, кто просто жмёт на всё подряд, а тот, кто грамотно распределил экономику и вовремя отдал приказ на прорыв.
+              </p>
+
+              <!-- Ключевые особенности списком -->
+              <ul class="space-y-2.5 pt-2 text-sm text-zinc-700">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                  <span data-i18n="feat_1"><strong>Экономика и управление армией:</strong> добыча ресурсов рабочими, найм отрядов и контроль численности на поле боя.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                  <span data-i18n="feat_2"><strong>Три классические боевые стойки:</strong> мгновенное переключение между добычей/отступлением, глухой обороной у статуи и тотальным штурмом.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                  <span data-i18n="feat_3"><strong>Мемные классы и спецабилки:</strong> от копателей-трудяг и пояснял ближнего боя до стрелков-снайперов, щитоносцев и тяжёлых боссов.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                  <span data-i18n="feat_4"><strong>Авторская кампания Друнофоджии:</strong> сюжетные стычки с уникальными противниками, абсурдными вставками и сезонами.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Интерактивные вкладки по механикам игры -->
+            <div class="lg:col-span-6 bg-[#FAF9F6] rounded-2xl border border-[#E5E2DC] p-5 sm:p-6">
+              <div class="flex flex-wrap gap-2 border-b border-[#E5E2DC] pb-4 mb-5" role="tablist">
+                <button type="button" data-tab="stances" class="game-tab active px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-white transition-all cursor-pointer" data-i18n="tab_stances">
+                  Геймплей и стойки
+                </button>
+                <button type="button" data-tab="units" class="game-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-zinc-700 border border-[#E5E2DC] hover:border-amber-400 transition-all cursor-pointer" data-i18n="tab_units">
+                  Юниты и фракции
+                </button>
+                <button type="button" data-tab="world" class="game-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-zinc-700 border border-[#E5E2DC] hover:border-amber-400 transition-all cursor-pointer" data-i18n="tab_world">
+                  Сюжет и Друнофоджия
+                </button>
+              </div>
+
+              <!-- Контент вкладки 1: Геймплей и стойки -->
+              <div id="panel-stances" class="tab-panel space-y-3">
+                <div class="p-4 rounded-xl bg-white border border-[#E5E2DC]">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-zinc-900" data-i18n="st1_t">1. Добыча и отступление в тыл</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">ECONOMY</span>
+                  </div>
+                  <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed" data-i18n="st1_d">Рабочие непрерывно таскают ресурсы к базе, а при угрозе уходят под защиту статуи, чтобы не потерять темп экономики.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-[#E5E2DC]">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-zinc-900" data-i18n="st2_t">2. Оборона у Священной Статуи</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">DEFENSE</span>
+                  </div>
+                  <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed" data-i18n="st2_d">Все бойцы выстраиваются плотным заслоном перед монументом, перемалывая вражескую волну под прикрытием стрелков.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-[#E5E2DC]">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-zinc-900" data-i18n="st3_t">3. Тотальный штурм и мем-абилки</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800">ASSAULT</span>
+                  </div>
+                  <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed" data-i18n="st3_d">Вся боевая армия идёт в решительное наступление с применением активных способностей, чтобы разнести статую соперника.</p>
+                </div>
+              </div>
+
+              <!-- Контент вкладки 2: Юниты и фракции -->
+              <div id="panel-units" class="tab-panel hidden space-y-3">
+                <div class="p-4 rounded-xl bg-white border border-[#E5E2DC]">
+                  <div class="font-bold text-sm text-zinc-900" data-i18n="u1_t">⛏️ Копатели-трудяги и Пояснялы ближнего боя</div>
+                  <p class="text-xs text-zinc-600 mt-1 leading-relaxed" data-i18n="u1_d">Копатели обеспечивают приток ресурсов для найма, а быстрые пояснялы первыми врываются в стычку и держат линию фронта.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-[#E5E2DC]">
+                  <div class="font-bold text-sm text-zinc-900" data-i18n="u2_t">🛡️ Щитоносцы-стены и Стрелки-снайперы</div>
+                  <p class="text-xs text-zinc-600 mt-1 leading-relaxed" data-i18n="u2_d">Щитоносцы принимают основной урон на себя, пока дальнобойные стрелки методично разбирают отряды противника издалека.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-[#E5E2DC]">
+                  <div class="font-bold text-sm text-zinc-900" data-i18n="u3_t">🗿 Тяжёлые боссы и фракции сезонов</div>
+                  <p class="text-xs text-zinc-600 mt-1 leading-relaxed" data-i18n="u3_d">Мощные дорогие бойцы-разрушители и уникальные противники разных сезонов кампании со своими тактическими фишками.</p>
+                </div>
+              </div>
+
+              <!-- Контент вкладки 3: Сюжет и Друнофоджия -->
+              <div id="panel-world" class="tab-panel hidden space-y-3">
+                <div class="p-4 rounded-xl bg-white border border-[#E5E2DC]">
+                  <div class="font-bold text-sm text-zinc-900" data-i18n="w1_t">⚡ Конфликт из-за «Священной Статуи»</div>
+                  <p class="text-xs text-zinc-600 mt-1 leading-relaxed" data-i18n="w1_d">В Друнофоджии спор о том, чья статуя круче и солиднее, неизбежно перерастает в полномасштабную тактическую войну отрядов.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-[#E5E2DC]">
+                  <div class="font-bold text-sm text-zinc-900" data-i18n="w2_t">🎭 Абсурдные события между боями</div>
+                  <p class="text-xs text-zinc-600 mt-1 leading-relaxed" data-i18n="w2_d">Короткие сатирические вставки, реплики персонажей и неожиданные модификаторы миссий без затянутых скучных стен текста.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-[#E5E2DC]">
+                  <div class="font-bold text-sm text-zinc-900" data-i18n="w3_t">🗺️ Сезоны кампании и прогрессия</div>
+                  <p class="text-xs text-zinc-600 mt-1 leading-relaxed" data-i18n="w3_d">Пошаговое прохождение регионов Друнофоджии с открытием новых классов, улучшений базы и более хитрых врагов.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Галерея материалов по игре (с возможностью примерить свои скриншоты из Godot) -->
+          <div class="mt-10 pt-8 border-t border-[#E5E2DC]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h4 class="text-sm font-bold uppercase tracking-wider text-zinc-800" data-i18n="gallery_title">Материалы по Drunightly Chonor</h4>
+              <span class="text-xs text-zinc-500" data-i18n="gallery_note">Нажми на любую карточку, чтобы примерить свой скриншот из Godot</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Слот 1: Поле боя и статуи -->
+              <label class="group rounded-2xl border border-[#E5E2DC] hover:border-amber-400 bg-[#FAF9F6] overflow-hidden cursor-pointer transition-all block">
+                <div class="aspect-video bg-gradient-to-br from-amber-100 via-stone-100 to-amber-200/60 p-4 flex flex-col justify-between relative overflow-hidden">
+                  <img id="shot-1" alt="Поле боя и статуи" class="hidden absolute inset-0 w-full h-full object-cover" />
+                  <span class="relative z-10 self-start px-2.5 py-1 rounded-lg bg-white/90 text-[11px] font-bold text-zinc-800 shadow-sm">01 · BATTLEFIELD</span>
+                  <svg id="shot-ph-1" class="w-full h-24 text-zinc-800" viewBox="0 0 280 90" fill="none">
+                    <line x1="10" y1="78" x2="270" y2="78" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+                    <rect x="24" y="24" width="22" height="54" rx="4" fill="#F59E0B" stroke="#18181B" stroke-width="3"/>
+                    <circle cx="35" cy="16" r="8" fill="#F59E0B" stroke="#18181B" stroke-width="3"/>
+                    <circle cx="95" cy="48" r="7" fill="#18181B"/><line x1="95" y1="55" x2="95" y2="78" stroke="#18181B" stroke-width="3"/>
+                    <circle cx="122" cy="46" r="7" fill="#18181B"/><line x1="122" y1="53" x2="122" y2="78" stroke="#18181B" stroke-width="3"/>
+                    <line x1="122" y1="60" x2="138" y2="50" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="170" cy="48" r="7" fill="#DC2626"/><line x1="170" y1="55" x2="170" y2="78" stroke="#DC2626" stroke-width="3"/>
+                    <rect x="234" y="24" width="22" height="54" rx="4" fill="#71717A" stroke="#18181B" stroke-width="3"/>
+                    <polygon points="245,8 256,22 234,22" fill="#71717A" stroke="#18181B" stroke-width="3"/>
+                  </svg>
+                </div>
+                <div class="p-4 bg-white">
+                  <p class="font-bold text-sm text-zinc-900" data-i18n="gal1_t">Поле боя и статуи</p>
+                  <p class="text-xs text-zinc-500 mt-1" data-i18n="gal1_d">Динамическая линия фронта с мини-картой и шкалой прочности обеих баз.</p>
+                </div>
+                <input type="file" accept="image/*" class="hidden shot-input" data-target="1" />
+              </label>
+
+              <!-- Слот 2: Отряды Друнофоджии -->
+              <label class="group rounded-2xl border border-[#E5E2DC] hover:border-amber-400 bg-[#FAF9F6] overflow-hidden cursor-pointer transition-all block">
+                <div class="aspect-video bg-gradient-to-br from-stone-100 via-amber-50 to-stone-200/70 p-4 flex flex-col justify-between relative overflow-hidden">
+                  <img id="shot-2" alt="Отряды Друнофоджии" class="hidden absolute inset-0 w-full h-full object-cover" />
+                  <span class="relative z-10 self-start px-2.5 py-1 rounded-lg bg-white/90 text-[11px] font-bold text-zinc-800 shadow-sm">02 · SQUADS</span>
+                  <svg id="shot-ph-2" class="w-full h-24" viewBox="0 0 280 90" fill="none">
+                    <line x1="10" y1="78" x2="270" y2="78" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+                    <polygon points="36,78 52,44 70,50 82,78" fill="#FBBF24" stroke="#18181B" stroke-width="3"/>
+                    <circle cx="112" cy="48" r="7" fill="#18181B"/><line x1="112" y1="55" x2="112" y2="78" stroke="#18181B" stroke-width="3"/>
+                    <rect x="144" y="42" width="12" height="30" rx="3" fill="#DC2626" stroke="#18181B" stroke-width="2.5"/>
+                    <circle cx="140" cy="46" r="7" fill="#18181B"/><line x1="140" y1="53" x2="140" y2="78" stroke="#18181B" stroke-width="3"/>
+                    <circle cx="186" cy="36" r="10" fill="#18181B"/><line x1="186" y1="46" x2="186" y2="78" stroke="#18181B" stroke-width="4.5"/>
+                  </svg>
+                </div>
+                <div class="p-4 bg-white">
+                  <p class="font-bold text-sm text-zinc-900" data-i18n="gal2_t">Отряды Друнофоджии</p>
+                  <p class="text-xs text-zinc-500 mt-1" data-i18n="gal2_d">Копатели, пояснялы, щитоносцы, стрелки и тяжёлые бойцы со своим характером.</p>
+                </div>
+                <input type="file" accept="image/*" class="hidden shot-input" data-target="2" />
+              </label>
+
+              <!-- Слот 3: Интерфейс и прокачка -->
+              <label class="group rounded-2xl border border-[#E5E2DC] hover:border-amber-400 bg-[#FAF9F6] overflow-hidden cursor-pointer transition-all block">
+                <div class="aspect-video bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100/80 p-4 flex flex-col justify-between relative overflow-hidden">
+                  <img id="shot-3" alt="Интерфейс и прокачка" class="hidden absolute inset-0 w-full h-full object-cover" />
+                  <span class="relative z-10 self-start px-2.5 py-1 rounded-lg bg-white/90 text-[11px] font-bold text-zinc-800 shadow-sm">03 · HUD & UPGRADES</span>
+                  <svg id="shot-ph-3" class="w-full h-24" viewBox="0 0 280 90" fill="none">
+                    <rect x="28" y="18" width="64" height="54" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
+                    <rect x="108" y="18" width="64" height="54" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+                    <rect x="188" y="18" width="64" height="54" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
+                    <circle cx="60" cy="38" r="8" fill="#F59E0B"/><line x1="44" y1="56" x2="76" y2="56" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="140" cy="38" r="8" fill="#DC2626"/><line x1="124" y1="56" x2="156" y2="56" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="220" cy="38" r="8" fill="#18181B"/><line x1="204" y1="56" x2="236" y2="56" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="p-4 bg-white">
+                  <p class="font-bold text-sm text-zinc-900" data-i18n="gal3_t">Интерфейс и прокачка</p>
+                  <p class="text-xs text-zinc-500 mt-1" data-i18n="gal3_d">Удобные карточки найма, переключение стоек и развитие армии между главами.</p>
+                </div>
+                <input type="file" accept="image/*" class="hidden shot-input" data-target="3" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ДОРОЖНАЯ КАРТА (ROADMAP)                                  -->
+    <!-- ========================================================= -->
+    <section id="roadmap" class="py-16 sm:py-20 border-b border-[#E5E2DC]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-700" data-i18n="road_label">ДОРОЖНАЯ КАРТА</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 mt-2 tracking-tight" data-i18n="road_title">
+            Этапы разработки Drunightly Chonor
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-600 mt-2" data-i18n="road_sub">
+            Понятный маршрут от базового прототипа на Godot до полного релиза.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Этап 1 -->
+          <div class="bg-white rounded-2xl border border-emerald-200 p-6 shadow-soft relative">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase mb-3" data-i18n="r1_badge">Готово</span>
+            <h3 class="font-bold text-zinc-900 text-base" data-i18n="r1_t">Этап 1 · Прототип и база</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed" data-i18n="r1_d">
+              Прототип боёвки, физика юнитов, логика статуй, добычи ресурсов и базовый игровой цикл на Godot Engine.
+            </p>
+          </div>
+
+          <!-- Этап 2 -->
+          <div class="bg-white rounded-2xl border-2 border-amber-400 p-6 shadow-soft relative">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-bold uppercase mb-3" data-i18n="r2_badge">В процессе</span>
+            <h3 class="font-bold text-zinc-900 text-base" data-i18n="r2_t">Этап 2 · Кампания и баланс</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed" data-i18n="r2_d">
+              Кампания Друнофоджии, баланс классов, мемные события между миссиями, визуальные эффекты и полировка интерфейса.
+            </p>
+          </div>
+
+          <!-- Этап 3 -->
+          <div class="bg-white rounded-2xl border border-[#E5E2DC] p-6 shadow-soft relative">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-bold uppercase mb-3" data-i18n="r3_badge">Скоро</span>
+            <h3 class="font-bold text-zinc-900 text-base" data-i18n="r3_t">Этап 3 · Steam и плейтест</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed" data-i18n="r3_d">
+              Открытие страницы в Steam (Wishlist), монтаж геймплейного трейлера и закрытый плейтест для подписчиков.
+            </p>
+          </div>
+
+          <!-- Этап 4 -->
+          <div class="bg-white rounded-2xl border border-[#E5E2DC] p-6 shadow-soft relative">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-bold uppercase mb-3" data-i18n="r4_badge">Релиз</span>
+            <h3 class="font-bold text-zinc-900 text-base" data-i18n="r4_t">Этап 4 · Выход игры</h3>
+            <p class="text-xs text-zinc-600 mt-2 leading-relaxed" data-i18n="r4_d">
+              Выход полной версии Drunightly Chonor и пострелизные обновления с новыми главами, юнитами и испытаниями.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- НОВОСТИ И ДНЕВНИКИ РАЗРАБОТКИ (DEVLOG / NEWS)             -->
+    <!-- ========================================================= -->
+    <section id="news" class="py-16 sm:py-20 border-b border-[#E5E2DC] bg-white/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-700" data-i18n="news_label">ДНЕВНИКИ РАЗРАБОТКИ</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 mt-2 tracking-tight" data-i18n="news_title">
+              Новости студии и ход разработки
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-500" data-i18n="news_hint">Нажмите «Читать полностью», чтобы открыть полную заметку</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Новость 1 -->
+          <article class="bg-white rounded-2xl border border-[#E5E2DC] p-6 shadow-soft flex flex-col justify-between hover:border-amber-300 transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs text-zinc-500 mb-3">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 font-semibold">DEVLOG #03</span>
+                <span>Декабрь 2026</span>
+              </div>
+              <h3 class="font-bold text-lg text-zinc-900 leading-snug" data-i18n="n1_t">
+                Боевые стойки, статуи и мини-карта в Drunightly Chonor
+              </h3>
+              <p class="text-sm text-zinc-600 mt-2.5 leading-relaxed" data-i18n="n1_excerpt">
+                Доработали логику переключения режимов армии, добавили визуальные эффекты попаданий и удобную мини-карту для контроля линии фронта.
+              </p>
+            </div>
+            <button type="button" data-news="0" class="open-news mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-900 cursor-pointer">
+              <span data-i18n="read_more">Читать полностью</span>
+              <span>→</span>
+            </button>
+          </article>
+
+          <!-- Новость 2 -->
+          <article class="bg-white rounded-2xl border border-[#E5E2DC] p-6 shadow-soft flex flex-col justify-between hover:border-amber-300 transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs text-zinc-500 mb-3">
+                <span class="px-2.5 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-semibold">LORE & UNITS</span>
+                <span>Ноябрь 2026</span>
+              </div>
+              <h3 class="font-bold text-lg text-zinc-900 leading-snug" data-i18n="n2_t">
+                Классы Друнофоджии: от копателей до тяжёлых боссов
+              </h3>
+              <p class="text-sm text-zinc-600 mt-2.5 leading-relaxed" data-i18n="n2_excerpt">
+                Сформировали костяк отрядов и продумали роль каждого бойца в связке: кто держит удар, кто добывает ресурсы, а кто ломает вражескую статую.
+              </p>
+            </div>
+            <button type="button" data-news="1" class="open-news mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-900 cursor-pointer">
+              <span data-i18n="read_more">Читать полностью</span>
+              <span>→</span>
+            </button>
+          </article>
+
+          <!-- Новость 3 -->
+          <article class="bg-white rounded-2xl border border-[#E5E2DC] p-6 shadow-soft flex flex-col justify-between hover:border-amber-300 transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs text-zinc-500 mb-3">
+                <span class="px-2.5 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-semibold">STUDIO</span>
+                <span>2026</span>
+              </div>
+              <h3 class="font-bold text-lg text-zinc-900 leading-snug" data-i18n="n3_t">
+                Обновление официального сайта BURMALDA GAMES
+              </h3>
+              <p class="text-sm text-zinc-600 mt-2.5 leading-relaxed" data-i18n="n3_excerpt">
+                Собрали единую площадку со всей информацией о Drunightly Chonor, дорожной картой, маскотом студии и ссылками на все наши каналы.
+              </p>
+            </div>
+            <button type="button" data-news="2" class="open-news mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-900 cursor-pointer">
+              <span data-i18n="read_more">Читать полностью</span>
+              <span>→</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ССЫЛКИ И СООБЩЕСТВА (LINKS & COMMUNITY HUB)               -->
+    <!-- ========================================================= -->
+    <section id="links" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-700" data-i18n="links_label">ССЫЛКИ И СООБЩЕСТВА</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 mt-2 tracking-tight" data-i18n="links_title">
+            Где следить за BURMALDA GAMES и играть в наши проекты
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-600 mt-2" data-i18n="links_sub">
+            Все официальные каналы студии, страницы с билдами и контакты для связи в одном месте.
+          </p>
+        </div>
+
+        <!-- Сетка карточек-ссылок -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+          <!-- ВСТАВЬ ССЫЛКУ НА TELEGRAM СЮДА -->
+          <a href="#" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-[#E5E2DC] hover:border-sky-400 p-5 shadow-soft hover:shadow-hover transition-all flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-bold text-zinc-900 text-sm group-hover:text-sky-700 transition-colors">Telegram-канал</h3>
+                <p class="text-xs text-zinc-600 mt-1 leading-relaxed" data-i18n="link_tg_d">Девлоги, гифки с тестов, опросы по новым юнитам и закулисье разработки.</p>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-zinc-100 flex items-center justify-between text-xs font-bold text-sky-700">
+              <span data-i18n="btn_go">Перейти в канал</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+
+          <!-- ВСТАВЬ ССЫЛКУ НА YOUTUBE СЮДА -->
+          <a href="#" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-[#E5E2DC] hover:border-rose-400 p-5 shadow-soft hover:shadow-hover transition-all flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-bold text-zinc-900 text-sm group-hover:text-rose-700 transition-colors">YouTube / Shorts</h3>
+                <p class="text-xs text-zinc-600 mt-1 leading-relaxed" data-i18n="link_yt_d">Нарезки геймплея, мемные анимации по Друнофоджии и видеодневники.</p>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-zinc-100 flex items-center justify-between text-xs font-bold text-rose-700">
+              <span data-i18n="btn_watch">Смотреть видео</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+
+          <!-- ВСТАВЬ ССЫЛКУ НА STEAM СЮДА -->
+          <a href="#" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-[#E5E2DC] hover:border-amber-400 p-5 shadow-soft hover:shadow-hover transition-all flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-zinc-900 text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-zinc-900 text-sm group-hover:text-amber-700 transition-colors">Steam · Drunightly Chonor</h3>
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">SOON</span>
+                </div>
+                <p class="text-xs text-zinc-600 mt-1 leading-relaxed" data-i18n="link_steam_d">Страница Drunightly Chonor в Steam — скоро можно будет добавить в вишлист.</p>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-zinc-100 flex items-center justify-between text-xs font-bold text-amber-700">
+              <span data-i18n="btn_steam">Открыть страницу</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+
+          <!-- ВСТАВЬ ССЫЛКУ НА DISCORD СЮДА -->
+          <a href="#" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-[#E5E2DC] hover:border-indigo-400 p-5 shadow-soft hover:shadow-hover transition-all flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-bold text-zinc-900 text-sm group-hover:text-indigo-700 transition-colors">Discord · Сообщество</h3>
+                <p class="text-xs text-zinc-600 mt-1 leading-relaxed" data-i18n="link_dc_d">Обсуждение баланса, идеи для новых бойцов, баг-репорты и запись на плейтесты.</p>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-zinc-100 flex items-center justify-between text-xs font-bold text-indigo-700">
+              <span data-i18n="btn_dc">Вступить на сервер</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+
+          <!-- ВСТАВЬ ССЫЛКУ НА VK СЮДА -->
+          <a href="#" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-[#E5E2DC] hover:border-blue-400 p-5 shadow-soft hover:shadow-hover transition-all flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 font-black text-sm group-hover:scale-105 transition-transform">
+                VK
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-bold text-zinc-900 text-sm group-hover:text-blue-700 transition-colors" data-i18n="link_vk_t">VK · Группа студии</h3>
+                <p class="text-xs text-zinc-600 mt-1 leading-relaxed" data-i18n="link_vk_d">Новости разработки, концепт-арты персонажей, мемы и общение с подписчиками.</p>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-zinc-100 flex items-center justify-between text-xs font-bold text-blue-700">
+              <span data-i18n="btn_vk">Открыть группу</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+
+          <!-- ВСТАВЬ ССЫЛКУ НА ITCH.IO СЮДА -->
+          <a href="#" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-[#E5E2DC] hover:border-amber-400 p-5 shadow-soft hover:shadow-hover transition-all flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 font-extrabold text-xs group-hover:scale-105 transition-transform">
+                ITCH
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-bold text-zinc-900 text-sm group-hover:text-amber-700 transition-colors">Itch.io · Билды и демо</h3>
+                <p class="text-xs text-zinc-600 mt-1 leading-relaxed" data-i18n="link_itch_d">Ранние прототипы, тестовые сборки и небольшие экспериментальные мини-игры.</p>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-zinc-100 flex items-center justify-between text-xs font-bold text-amber-700">
+              <span data-i18n="btn_itch">Смотреть проекты</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Плашка быстрой связи / Email -->
+        <div class="mt-6 bg-white rounded-2xl border border-[#E5E2DC] p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-bold text-zinc-900" data-i18n="contact_title">Связь со студией, сотрудничество и пресса</p>
+            <p class="text-xs text-zinc-500 mt-0.5" data-i18n="contact_sub">Напишите нам на почту или скопируйте адрес в один клик</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- ВСТАВЬ СЮДА СВОЙ РЕАЛЬНЫЙ E-MAIL -->
+            <code id="studioEmail" class="px-3.5 py-2 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] text-xs font-semibold text-zinc-800">
+              burmaldagames@example.com
+            </code>
+            <button id="copyEmailBtn" type="button" class="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold transition-all cursor-pointer" data-i18n="copy_btn">
+              Скопировать
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                    -->
+  <!-- ========================================================= -->
+  <footer class="border-t border-[#E5E2DC] bg-white py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-zinc-900">BURMALDA GAMES</span>
+        <span>·</span>
+        <span data-i18n="footer_copy">© 2026 Все права защищены · Drunightly Chonor и вселенная Друнофоджии</span>
+      </div>
+      <a href="#top" class="font-semibold text-zinc-700 hover:text-amber-700 transition-colors" data-i18n="back_top">
+        Наверх ↑
+      </a>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ЧТЕНИЯ НОВОСТЕЙ                        -->
+  <!-- ========================================================= -->
+  <div id="newsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-zinc-950/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl border border-[#E5E2DC] max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <button id="closeModalBtn" type="button" aria-label="Закрыть" class="absolute top-5 right-5 w-9 h-9 rounded-xl border border-[#E5E2DC] flex items-center justify-center text-zinc-600 hover:bg-zinc-100 cursor-pointer">
+        ✕
+      </button>
+      <span id="modalTag" class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold uppercase">DEVLOG</span>
+      <h3 id="modalTitle" class="text-xl font-extrabold text-zinc-900 mt-3 leading-snug">Заголовок</h3>
+      <div id="modalBody" class="text-sm text-zinc-600 mt-4 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление о копировании -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-xs font-semibold shadow-lg">
+    Скопировано в буфер обмена!
+  </div>
+
+  <script>
+    // Данные для модальных окон дневников разработки (RU и EN)
+    const newsData = {
+      ru: [
+        {
+          tag: 'DEVLOG #03 · Декабрь 2026',
+          title: 'Боевые стойки, статуи и мини-карта в Drunightly Chonor',
+          paragraphs: [
+            'В последних сборках на Godot мы довели до ума переключение трёх тактических стоек армии: при приказе на добычу и отступление копатели отходят под защиту базы, в обороне отряды держат плотный заслон перед Священной Статуей, а при тотальном штурме вся армия идёт ломать монумент врага.',
+            'Также добавили мини-карту поля боя и визуальные эффекты попаданий, чтобы даже в плотном замесе с кучей мемных юнитов фронт читался с первого взгляда.'
+          ]
+        },
+        {
+          tag: 'LORE & UNITS · Ноябрь 2026',
+          title: 'Классы Друнофоджии: от копателей до тяжёлых боссов',
+          paragraphs: [
+            'Мы выстроили понятную синергию отрядов: копатели-трудяги разгоняют экономику, пояснялы ближнего боя связывают авангард соперника, щитоносцы-стены принимают урон, а стрелки-снайперы и тяжёлые боссы решают исход затяжных стычек.',
+            'Для разных сезонов кампании Друнофоджии готовятся свои противники и абсурдные события между боями.'
+          ]
+        },
+        {
+          tag: 'STUDIO · 2026',
+          title: 'Обновление официального сайта BURMALDA GAMES',
+          paragraphs: [
+            'Мы обновили портал студии: поставили на почётное место нашего маскота в золотом шлеме с красным гребнем и щитом с лямбдой, расписали механики Drunightly Chonor и подготовили удобный хаб для всех площадок.',
+            'Подписывайтесь на Telegram и YouTube — там первыми появляются свежие ролики с тестов и новости о выходе страницы в Steam.'
+          ]
+        }
+      ],
+      en: [
+        {
+          tag: 'DEVLOG #03 · December 2026',
+          title: 'Combat Stances, Statues & Minimap in Drunightly Chonor',
+          paragraphs: [
+            'In our latest Godot builds, we refined switching between three classic tactical stances: economy/retreat sends workers back to safety, statue defense forms a tight wall around your monument, and all-out assault pushes every combat squad forward.',
+            'We also integrated a battlefield minimap and hit FX so you can read the frontline instantly even during chaotic clashes.'
+          ]
+        },
+        {
+          tag: 'LORE & UNITS · November 2026',
+          title: 'Classes of Dronofodgia: From Miners to Heavy Bosses',
+          paragraphs: [
+            'We shaped clear unit synergies: resource miners fuel your economy, melee brawlers hold the vanguard, shieldbearers absorb heavy hits, while snipers and juggernaut bosses break stubborn defenses.',
+            'Different campaign seasons will introduce rival factions and absurd intermission events.'
+          ]
+        },
+        {
+          tag: 'STUDIO · 2026',
+          title: 'Official BURMALDA GAMES Website Refresh',
+          paragraphs: [
+            'We refreshed the studio hub with our signature Spartan mascot, deep-dive tabs for Drunightly Chonor, a clear development roadmap, and dedicated links to all community channels.',
+            'Follow us on Telegram and YouTube for fresh build clips and Steam Wishlist news.'
+          ]
+        }
+      ]
+    };
+
+    // Словарь переводов RU / EN
+    const i18n = {
+      ru: {
+        nav_sub: 'Инди-студия',
+        nav_about: 'О студии',
+        nav_game: 'Drunightly Chonor',
+        nav_roadmap: 'Дорожная карта',
+        nav_news: 'Новости',
+        nav_links: 'Ссылки и контакты',
+        hero_eyebrow: 'НЕЗАВИСИМАЯ ИГРОВАЯ СТУДИЯ · GODOT ENGINE',
+        hero_title_line2: '— делаем мемные стратегии и абсурдные игровые миры.',
+        hero_sub: 'Авторская инди-разработка из России без лишнего корпоративного пафоса. Создаём свой первый крупный проект Drunightly Chonor во вселенной Друнофоджии — с тактическими боями, добычей ресурсов и честным мемным юмором.',
+        hero_cta_primary: 'Смотреть Drunightly Chonor',
+        hero_cta_secondary: 'Ссылки и сообщества',
+        hero_stat1: 'Авторская графика',
+        hero_stat2: 'Игровой движок',
+        hero_stat3: 'Мем-лор Друнофоджии',
+        mascot_badge: 'МАСКОТ СТУДИИ',
+        mascot_title: 'Маскот BURMALDA GAMES',
+        mascot_desc: 'Золотой шлем, щит с Λ и фирменный боевой настрой',
+        mascot_upload: 'Примерить свой PNG',
+        about_label: 'О СТУДИИ',
+        about_title: 'Независимая инди-разработка на Godot с любовью к 2D-стратегиям и мемной подаче',
+        about_p1: 'BURMALDA GAMES — это авторская игровая студия из России, где нет места скучным шаблонам и корпоративной бюрократии. Мы любим классические 2D-стратегии со строительством армии, управлением ресурсами и штурмом вражеских баз — и переосмысляем их через собственный абсурдный юмор.',
+        about_p2: 'Сейчас все силы студии направлены на создание вселенной Друнофоджии и игры Drunightly Chonor: от программирования логики отрядов и баланса классов на Godot Engine до отрисовки персонажей и написания сюжетных глав.',
+        card1_k: 'Основатель',
+        card1_t: 'Независимый разработчик',
+        card1_d: 'Полный цикл создания игр: код, геймдизайн, лор, монтаж видео и развитие сообщества.',
+        card2_k: 'Локация',
+        card2_t: 'Россия',
+        card2_d: 'Локальный культурный код, живые мемы и понятный юмор, переложенные в игровой формат.',
+        card3_k: 'Движок',
+        card3_d: 'Лёгкая, отзывчивая архитектура на GDScript с кастомными эффектами боя и мини-картой.',
+        card4_k: 'Фокус',
+        card4_t: '2D-стратегии · Мем-лор',
+        card4_d: 'Авторские миры, тактические стычки «стенка на стенку» и запоминающиеся персонажи.',
+        game_label: 'ГЛАВНЫЙ ПРОЕКТ · ВСЕЛЕННАЯ ДРУНОФОДЖИЯ',
+        tag_genre: '2D Мем-стратегия',
+        tag_campaign: 'Вселенная Друнофоджии',
+        tag_status: 'В активной разработке',
+        game_headline: '2D-стратегия в духе классики вроде Stick War: Legacy, но со своим мемным сюжетом и правилами Друнофоджии',
+        game_desc1: 'В Drunightly Chonor ты управляешь армией в мире Друнофоджии: отправляешь рабочих добывать ресурсы, собираешь отряды, вовремя переключаешь тактические стойки и штурмуешь вражескую статую, защищая собственную святыню.',
+        game_desc2: 'Каждая глава кампании сталкивает тебя с абсурдными фракциями и необычными условиями боя. Победит не тот, кто просто жмёт на всё подряд, а тот, кто грамотно распределил экономику и вовремя отдал приказ на прорыв.',
+        feat_1: 'Экономика и управление армией: добыча ресурсов рабочими, найм отрядов и контроль численности на поле боя.',
+        feat_2: 'Три классические боевые стойки: мгновенное переключение между добычей/отступлением, глухой обороной у статуи и тотальным штурмом.',
+        feat_3: 'Мемные классы и спецабилки: от копателей-трудяг и пояснял ближнего боя до стрелков-снайперов, щитоносцев и тяжёлых боссов.',
+        feat_4: 'Авторская кампания Друнофоджии: сюжетные стычки с уникальными противниками, абсурдными вставками и сезонами.',
+        tab_stances: 'Геймплей и стойки',
+        tab_units: 'Юниты и фракции',
+        tab_world: 'Сюжет и Друнофоджия',
+        st1_t: '1. Добыча и отступление в тыл',
+        st1_d: 'Рабочие непрерывно таскают ресурсы к базе, а при угрозе уходят под защиту статуи, чтобы не потерять темп экономики.',
+        st2_t: '2. Оборона у Священной Статуи',
+        st2_d: 'Все бойцы выстраиваются плотным заслоном перед монументом, перемалывая вражескую волну под прикрытием стрелков.',
+        st3_t: '3. Тотальный штурм и мем-абилки',
+        st3_d: 'Вся боевая армия идёт в решительное наступление с применением активных способностей, чтобы разнести статую соперника.',
+        u1_t: '⛏️ Копатели-трудяги и Пояснялы ближнего боя',
+        u1_d: 'Копатели обеспечивают приток ресурсов для найма, а быстрые пояснялы первыми врываются в стычку и держат линию фронта.',
+        u2_t: '🛡️ Щитоносцы-стены и Стрелки-снайперы',
+        u2_d: 'Щитоносцы принимают основной урон на себя, пока дальнобойные стрелки методично разбирают отряды противника издалека.',
+        u3_t: '🗿 Тяжёлые боссы и фракции сезонов',
+        u3_d: 'Мощные дорогие бойцы-разрушители и уникальные противники разных сезонов кампании со своими тактическими фишками.',
+        w1_t: '⚡ Конфликт из-за «Священной Статуи»',
+        w1_d: 'В Друнофоджии спор о том, чья статуя круче и солиднее, неизбежно перерастает в полномасштабную тактическую войну отрядов.',
+        w2_t: '🎭 Абсурдные события между боями',
+        w2_d: 'Короткие сатирические вставки, реплики персонажей и неожиданные модификаторы миссий без затянутых скучных стен текста.',
+        w3_t: '🗺️ Сезоны кампании и прогрессия',
+        w3_d: 'Пошаговое прохождение регионов Друнофоджии с открытием новых классов, улучшений базы и более хитрых врагов.',
+        gallery_title: 'Материалы по Drunightly Chonor',
+        gallery_note: 'Нажми на любую карточку, чтобы примерить свой скриншот из Godot',
+        gal1_t: 'Поле боя и статуи',
+        gal1_d: 'Динамическая линия фронта с мини-картой и шкалой прочности обеих баз.',
+        gal2_t: 'Отряды Друнофоджии',
+        gal2_d: 'Копатели, пояснялы, щитоносцы, стрелки и тяжёлые бойцы со своим характером.',
+        gal3_t: 'Интерфейс и прокачка',
+        gal3_d: 'Удобные карточки найма, переключение стоек и развитие армии между главами.',
+        road_label: 'ДОРОЖНАЯ КАРТА',
+        road_title: 'Этапы разработки Drunightly Chonor',
+        road_sub: 'Понятный маршрут от базового прототипа на Godot до полного релиза.',
+        r1_badge: 'Готово',
+        r1_t: 'Этап 1 · Прототип и база',
+        r1_d: 'Прототип боёвки, физика юнитов, логика статуй, добычи ресурсов и базовый игровой цикл на Godot Engine.',
+        r2_badge: 'В процессе',
+        r2_t: 'Этап 2 · Кампания и баланс',
+        r2_d: 'Кампания Друнофоджии, баланс классов, мемные события между миссиями, визуальные эффекты и полировка интерфейса.',
+        r3_badge: 'Скоро',
+        r3_t: 'Этап 3 · Steam и плейтест',
+        r3_d: 'Открытие страницы в Steam (Wishlist), монтаж геймплейного трейлера и закрытый плейтест для подписчиков.',
+        r4_badge: 'Релиз',
+        r4_t: 'Этап 4 · Выход игры',
+        r4_d: 'Выход полной версии Drunightly Chonor и пострелизные обновления с новыми главами, юнитами и испытаниями.',
+        news_label: 'ДНЕВНИКИ РАЗРАБОТКИ',
+        news_title: 'Новости студии и ход разработки',
+        news_hint: 'Нажмите «Читать полностью», чтобы открыть полную заметку',
+        n1_t: 'Боевые стойки, статуи и мини-карта в Drunightly Chonor',
+        n1_excerpt: 'Доработали логику переключения режимов армии, добавили визуальные эффекты попаданий и удобную мини-карту для контроля линии фронта.',
+        n2_t: 'Классы Друнофоджии: от копателей до тяжёлых боссов',
+        n2_excerpt: 'Сформировали костяк отрядов и продумали роль каждого бойца в связке: кто держит удар, кто добывает ресурсы, а кто ломает вражескую статую.',
+        n3_t: 'Обновление официального сайта BURMALDA GAMES',
+        n3_excerpt: 'Собрали единую площадку со всей информацией о Drunightly Chonor, дорожной картой, маскотом студии и ссылками на все наши каналы.',
+        read_more: 'Читать полностью',
+        links_label: 'ССЫЛКИ И СООБЩЕСТВА',
+        links_title: 'Где следить за BURMALDA GAMES и играть в наши проекты',
+        links_sub: 'Все официальные каналы студии, страницы с билдами и контакты для связи в одном месте.',
+        link_tg_d: 'Девлоги, гифки с тестов, опросы по новым юнитам и закулисье разработки.',
+        link_yt_d: 'Нарезки геймплея, мемные анимации по Друнофоджии и видеодневники.',
+        link_steam_d: 'Страница Drunightly Chonor в Steam — скоро можно будет добавить в вишлист.',
+        link_dc_d: 'Обсуждение баланса, идеи для новых бойцов, баг-репорты и запись на плейтесты.',
+        link_vk_t: 'VK · Группа студии',
+        link_vk_d: 'Новости разработки, концепт-арты персонажей, мемы и общение с подписчиками.',
+        link_itch_d: 'Ранние прототипы, тестовые сборки и небольшие экспериментальные мини-игры.',
+        btn_go: 'Перейти в канал',
+        btn_watch: 'Смотреть видео',
+        btn_steam: 'Открыть страницу',
+        btn_dc: 'Вступить на сервер',
+        btn_vk: 'Открыть группу',
+        btn_itch: 'Смотреть проекты',
+        contact_title: 'Связь со студией, сотрудничество и пресса',
+        contact_sub: 'Напишите нам на почту или скопируйте адрес в один клик',
+        copy_btn: 'Скопировать',
+        footer_copy: '© 2026 Все права защищены · Drunightly Chonor и вселенная Друнофоджии',
+        back_top: 'Наверх ↑'
+      },
+      en: {
+        nav_sub: 'Indie Studio',
+        nav_about: 'About',
+        nav_game: 'Drunightly Chonor',
+        nav_roadmap: 'Roadmap',
+        nav_news: 'News',
+        nav_links: 'Links & Contact',
+        hero_eyebrow: 'INDEPENDENT GAME STUDIO · GODOT ENGINE',
+        hero_title_line2: '— crafting meme strategies and absurd game worlds.',
+        hero_sub: 'Independent game development from Russia with zero corporate fluff. Building our flagship 2D strategy Drunightly Chonor in the Dronofodgia universe — packed with tactical clashes, resource mining, and honest meme humor.',
+        hero_cta_primary: 'Explore Drunightly Chonor',
+        hero_cta_secondary: 'Links & Community',
+        hero_stat1: 'Original 2D Art',
+        hero_stat2: 'Game Engine',
+        hero_stat3: 'Dronofodgia Lore',
+        mascot_badge: 'STUDIO MASCOT',
+        mascot_title: 'BURMALDA GAMES Mascot',
+        mascot_desc: 'Golden helm, Λ shield & signature combat spirit',
+        mascot_upload: 'Preview your PNG',
+        about_label: 'ABOUT THE STUDIO',
+        about_title: 'Independent Godot development driven by a love for 2D strategies & meme satire',
+        about_p1: 'BURMALDA GAMES is an independent game studio from Russia free from boring corporate templates. We love classic 2D tug-of-war strategies with army building, resource management, and statue sieges — reimagined through our own absurd humor.',
+        about_p2: 'Right now, all studio efforts are focused on the Dronofodgia universe and Drunightly Chonor: from GDScript combat logic and unit balance to character art and story chapters.',
+        card1_k: 'Founder',
+        card1_t: 'Solo Indie Developer',
+        card1_d: 'Full development cycle: coding, game design, lore writing, video edits, and community.',
+        card2_k: 'Location',
+        card2_t: 'Russia',
+        card2_d: 'Local cultural flavor, internet satire, and punchy humor translated into gameplay.',
+        card3_k: 'Engine',
+        card3_d: 'Fast, responsive GDScript architecture with custom combat FX and a live minimap.',
+        card4_k: 'Focus',
+        card4_t: '2D Strategies · Meme Lore',
+        card4_d: 'Original universes, tactical tug-of-war battles, and unforgettable characters.',
+        game_label: 'FLAGSHIP PROJECT · DRONOFODGIA UNIVERSE',
+        tag_genre: '2D Meme Strategy',
+        tag_campaign: 'Dronofodgia Universe',
+        tag_status: 'In Active Development',
+        game_headline: 'A 2D strategy in the spirit of classics like Stick War: Legacy, rebuilt with meme lore & Dronofodgia rules',
+        game_desc1: 'In Drunightly Chonor, you command an army in Dronofodgia: send workers to mine resources, recruit squads, switch tactical stances on the fly, and tear down the enemy statue while defending your own.',
+        game_desc2: 'Every campaign chapter pits you against absurd factions and unique battle modifiers. Victory belongs not to button-mashers, but to commanders who balance economy and timing.',
+        feat_1: 'Economy & Army Control: worker resource mining, unit recruitment, and frontline population management.',
+        feat_2: 'Three Classic Combat Stances: instant switching between mining/retreat, statue defense, and all-out assault.',
+        feat_3: 'Meme Classes & Abilities: from hardworking miners and frontline brawlers to snipers, shieldbearers, and heavy bosses.',
+        feat_4: 'Original Dronofodgia Campaign: story clashes with quirky rivals, absurd cut-ins, and campaign seasons.',
+        tab_stances: 'Gameplay & Stances',
+        tab_units: 'Units & Factions',
+        tab_world: 'Story & Dronofodgia',
+        st1_t: '1. Mining & Retreat to Safety',
+        st1_d: 'Workers continuously haul resources back to base and fall back behind your statue when danger strikes.',
+        st2_t: '2. Sacred Statue Defense',
+        st2_d: 'Combat squads form a tight perimeter in front of your monument, grinding down enemy waves under archer fire.',
+        st3_t: '3. All-Out Assault & Meme Abilities',
+        st3_d: 'Your entire fighting force marches forward with active abilities to shatter the enemy monument.',
+        u1_t: '⛏️ Hardworking Miners & Melee Brawlers',
+        u1_d: 'Miners keep your economy flowing while fast frontline brawlers engage the enemy vanguard.',
+        u2_t: '🛡️ Wall Shieldbearers & Sniper Archers',
+        u2_d: 'Shieldbearers soak incoming damage while long-range snipers pick off enemy squads from afar.',
+        u3_t: '🗿 Heavy Bosses & Seasonal Factions',
+        u3_d: 'Expensive juggernaut destroyers and unique rival factions across campaign seasons.',
+        w1_t: '⚡ The "Sacred Statue" Conflict',
+        w1_d: 'In Dronofodgia, an argument over whose statue looks cooler inevitably escalates into full-scale squad warfare.',
+        w2_t: '🎭 Absurd Intermission Events',
+        w2_d: 'Punchy satirical dialogue, character banter, and unexpected mission modifiers without walls of boring text.',
+        w3_t: '🗺️ Campaign Seasons & Progression',
+        w3_d: 'Conquer regions of Dronofodgia step by step, unlocking new unit classes, upgrades, and trickier opponents.',
+        gallery_title: 'Drunightly Chonor Visuals',
+        gallery_note: 'Click any card to preview your own Godot screenshot',
+        gal1_t: 'Battlefield & Statues',
+        gal1_d: 'Dynamic frontline with a minimap and durability bars for both monuments.',
+        gal2_t: 'Squads of Dronofodgia',
+        gal2_d: 'Miners, brawlers, shieldbearers, archers, and heavy bosses with distinct roles.',
+        gal3_t: 'HUD & Upgrades',
+        gal3_d: 'Snappy recruitment cards, stance controls, and army progression between chapters.',
+        road_label: 'ROADMAP',
+        road_title: 'Drunightly Chonor Development Milestones',
+        road_sub: 'A clear path from our core Godot prototype to full release.',
+        r1_badge: 'Done',
+        r1_t: 'Phase 1 · Core Prototype',
+        r1_d: 'Combat prototype, unit physics, statue logic, resource mining, and core gameplay loop in Godot Engine.',
+        r2_badge: 'In Progress',
+        r2_t: 'Phase 2 · Campaign & Balance',
+        r2_d: 'Dronofodgia campaign stages, class balance, absurd intermission events, hit FX, and UI polish.',
+        r3_badge: 'Soon',
+        r3_t: 'Phase 3 · Steam & Playtest',
+        r3_d: 'Launching the Steam Wishlist page, cutting the gameplay trailer, and running a closed community playtest.',
+        r4_badge: 'Release',
+        r4_t: 'Phase 4 · Full Launch',
+        r4_d: 'Full release of Drunightly Chonor followed by post-launch chapters, new units, and challenges.',
+        news_label: 'DEVLOGS',
+        news_title: 'Studio News & Dev Updates',
+        news_hint: 'Click "Read full post" to open the complete devlog entry',
+        n1_t: 'Combat Stances, Statues & Minimap in Drunightly Chonor',
+        n1_excerpt: 'Refined switching between the three army stances, added impact FX, and integrated a clean frontline minimap.',
+        n2_t: 'Classes of Dronofodgia: From Miners to Heavy Bosses',
+        n2_excerpt: 'Defined core squad synergies: who holds the line, who mines resources, and who smashes the enemy statue.',
+        n3_t: 'BURMALDA GAMES Official Website Refresh',
+        n3_excerpt: 'Launched our updated studio hub featuring our Spartan mascot, Drunightly Chonor details, roadmap, and community links.',
+        read_more: 'Read full post',
+        links_label: 'LINKS & COMMUNITY',
+        links_title: 'Where to Follow BURMALDA GAMES & Play Our Projects',
+        links_sub: 'All official channels, build pages, and direct contact links in one place.',
+        link_tg_d: 'Devlogs, test build GIFs, unit polls, and behind-the-scenes updates.',
+        link_yt_d: 'Gameplay clips, Dronofodgia meme animations, and video devlogs.',
+        link_steam_d: 'Official Drunightly Chonor Steam store page — Wishlist coming soon.',
+        link_dc_d: 'Balance discussions, new fighter ideas, bug reports, and playtest sign-ups.',
+        link_vk_t: 'VK · Studio Group',
+        link_vk_d: 'Development news, character concept art, memes, and community chat.',
+        link_itch_d: 'Early prototypes, test builds, and experimental mini-games.',
+        btn_go: 'Open channel',
+        btn_watch: 'Watch videos',
+        btn_steam: 'Open store page',
+        btn_dc: 'Join server',
+        btn_vk: 'Open group',
+        btn_itch: 'Browse builds',
+        contact_title: 'Studio Contact, Collabs & Press',
+        contact_sub: 'Send us an email or copy the address in one click',
+        copy_btn: 'Copy Email',
+        footer_copy: '© 2026 All rights reserved · Drunightly Chonor & Dronofodgia Universe',
+        back_top: 'Back to top ↑'
+      }
+    };
+
+    let currentLang = 'ru';
+
+    // Переключение языка RU / EN
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+      document.getElementById('langToggle').textContent = lang === 'ru' ? 'RU / EN' : 'EN / RU';
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      applyLanguage(currentLang === 'ru' ? 'en' : 'ru');
+    });
+
+    // Локальный предпросмотр файла маскота (FileReader)
+    const mascotFileInput = document.getElementById('mascotFileInput');
+    const mascotImg = document.getElementById('mascot-img');
+    const mascotFallback = document.getElementById('mascot-fallback');
+
+    mascotFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        mascotImg.src = ev.target.result;
+        mascotImg.style.display = 'block';
+        mascotFallback.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Локальный предпросмотр скриншотов в галерее игры
+    document.querySelectorAll('.shot-input').forEach(input => {
+      input.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const targetId = input.getAttribute('data-target');
+        const imgEl = document.getElementById(`shot-${targetId}`);
+        const phEl = document.getElementById(`shot-ph-${targetId}`);
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          imgEl.src = ev.target.result;
+          imgEl.classList.remove('hidden');
+          if (phEl) phEl.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // Мобильное меню
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Вкладки внутри карточки игры
+    const tabButtons = document.querySelectorAll('.game-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabButtons.forEach(b => {
+          b.classList.remove('bg-zinc-900', 'text-white');
+          b.classList.add('bg-white', 'text-zinc-700', 'border', 'border-[#E5E2DC]');
+        });
+        btn.classList.add('bg-zinc-900', 'text-white');
+        btn.classList.remove('bg-white', 'text-zinc-700', 'border', 'border-[#E5E2DC]');
+
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `panel-${target}`);
+        });
+      });
+    });
+
+    // Модальное окно новостей
+    const newsModal = document.getElementById('newsModal');
+    const modalTag = document.getElementById('modalTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    document.querySelectorAll('.open-news').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-news'));
+        const post = newsData[currentLang][idx];
+        if (!post) return;
+        modalTag.textContent = post.tag;
+        modalTitle.textContent = post.title;
+        modalBody.innerHTML = post.paragraphs.map(p => `<p>${p}</p>`).join('');
+        newsModal.classList.remove('hidden');
+        newsModal.classList.add('flex');
+      });
+    });
+
+    function closeNewsModal() {
+      newsModal.classList.add('hidden');
+      newsModal.classList.remove('flex');
+    }
+
+    closeModalBtn.addEventListener('click', closeNewsModal);
+    newsModal.addEventListener('click', (e) => {
+      if (e.target === newsModal) closeNewsModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNewsModal();
+    });
+
+    // Копирование Email через execCommand
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      const emailText = document.getElementById('studioEmail').textContent.trim();
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById('toast');
+      toast.textContent = currentLang === 'ru' ? 'Почта скопирована в буфер обмена!' : 'Email copied to clipboard!';
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2400);
+    });
+  </script>
+</body>
+</html>
