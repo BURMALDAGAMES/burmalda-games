@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="DrunOMell Interactive — независимая студия 2D-стратегий на Godot. Вселенная Друнофоджии (Drunofodzhia) и флагманский проект Drunightly Chonor — скоро на itch.io."
+  />
+  <meta name="theme-color" content="#0E0E0D" />
+  <title>DrunOMell Interactive — Official Studio Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#0E0E0D',
+            paper: '#161614',
+            ink: '#F4F3EE',
+            muted: '#9D9B93',
+            hairline: '#272623',
+            surface: '#1E1E1B',
+            gold: {
+              DEFAULT: '#D8A828',
+              bright: '#E6BA3E',
+              deep: '#B88A1A',
+              tint: 'rgba(216, 168, 40, 0.14)',
+            },
+          },
+          boxShadow: {
+            editorial: '0 12px 30px -14px rgba(0, 0, 0, 0.55)',
+            goldglow: '0 10px 24px -8px rgba(216, 168, 40, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Locked dark studio palette (#0E0E0D background, #161614 surface, #F4F3EE text, #9D9B93 muted, #272623 border, #D8A828 gold) */
+    html,
+    body {
+      background-color: #0E0E0D;
+      color: #F4F3EE;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .gold-rule {
+      background: linear-gradient(90deg, #D8A828 0%, #E6BA3E 55%, rgba(216, 168, 40, 0.16) 100%);
+    }
+
+    /* Smooth accordion animation without layout thrashing */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s ease;
+    }
+
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-item[data-open="true"] .accordion-chevron {
+      transform: rotate(180deg);
+      color: #E6BA3E;
+    }
+
+    .accordion-chevron {
+      transition: transform 0.22s ease, color 0.22s ease;
+    }
+  </style>
+</head>
+
+<body class="bg-canvas text-ink antialiased selection:bg-gold/25 selection:text-ink">
+  <!-- Toast Feedback Banner -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 max-w-sm rounded-xl border border-gold/60 bg-paper text-ink px-4 py-3 text-sm shadow-2xl flex items-center gap-2.5"
+  >
+    <span class="inline-block h-2 w-2 rounded-full bg-gold shrink-0"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- 1. STICKY HEADER -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-canvas/92 border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-3">
+        <!-- Studio Brand Mark -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-gold/55 bg-paper font-mono text-xs font-bold text-gold shrink-0 group-hover:border-gold-bright transition-colors">
+            DI
+          </span>
+          <span class="text-sm sm:text-base font-bold tracking-tight text-ink whitespace-nowrap">
+            DrunOMell Interactive
+          </span>
+        </a>
+
+        <!-- Single-Row Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-muted" aria-label="Primary Navigation">
+          <a href="#universe" class="hover:text-ink transition-colors whitespace-nowrap py-1" data-i18n="navUniverse">О студии</a>
+          <a href="#project" class="hover:text-ink transition-colors whitespace-nowrap py-1" data-i18n="navProject">Drunightly Chonor</a>
+          <a href="#contacts" class="hover:text-ink transition-colors whitespace-nowrap py-1" data-i18n="navContacts">Способы связи</a>
+          <a href="#link-hub" class="hover:text-ink transition-colors whitespace-nowrap py-1" data-i18n="navHub">Link Hub</a>
+          <a href="#roadmap" class="hover:text-ink transition-colors whitespace-nowrap py-1" data-i18n="navRoadmap">Roadmap</a>
+          <a href="#faq" class="hover:text-ink transition-colors whitespace-nowrap py-1" data-i18n="navFaq">FAQ</a>
+        </nav>
+
+        <!-- Right Controls: RU/EN + Studio Modal + Mobile Drawer Toggle -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="inline-flex rounded-lg border border-hairline bg-paper p-0.5" role="group" aria-label="Language Switcher">
+            <button
+              type="button"
+              id="btn-lang-ru"
+              data-lang="ru"
+              class="lang-btn px-2.5 py-1 text-xs font-mono font-semibold rounded-md bg-gold text-canvas transition-colors"
+            >
+              RU
+            </button>
+            <button
+              type="button"
+              id="btn-lang-en"
+              data-lang="en"
+              class="lang-btn px-2.5 py-1 text-xs font-mono font-semibold rounded-md text-muted hover:text-ink transition-colors"
+            >
+              EN
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="btn-open-studio-modal"
+            class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-gold hover:bg-gold-bright text-canvas text-xs font-semibold px-3 py-2 transition-colors whitespace-nowrap"
+            data-i18n="headerStudioBtn"
+          >
+            О студии
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="lg:hidden inline-flex items-center justify-center rounded-lg border border-hairline bg-paper p-2 text-ink hover:border-gold transition-colors"
+            aria-label="Toggle Navigation Menu"
+            aria-expanded="false"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-hairline py-3 space-y-1 text-sm font-medium">
+        <a href="#universe" class="mobile-nav-link block rounded-lg px-3 py-2 text-muted hover:bg-surface hover:text-ink" data-i18n="navUniverse">О студии</a>
+        <a href="#project" class="mobile-nav-link block rounded-lg px-3 py-2 text-muted hover:bg-surface hover:text-ink" data-i18n="navProject">Drunightly Chonor</a>
+        <a href="#contacts" class="mobile-nav-link block rounded-lg px-3 py-2 text-muted hover:bg-surface hover:text-ink" data-i18n="navContacts">Способы связи</a>
+        <a href="#link-hub" class="mobile-nav-link block rounded-lg px-3 py-2 text-muted hover:bg-surface hover:text-ink" data-i18n="navHub">Link Hub</a>
+        <a href="#roadmap" class="mobile-nav-link block rounded-lg px-3 py-2 text-muted hover:bg-surface hover:text-ink" data-i18n="navRoadmap">Roadmap</a>
+        <a href="#faq" class="mobile-nav-link block rounded-lg px-3 py-2 text-muted hover:bg-surface hover:text-ink" data-i18n="navFaq">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO + STUDIO SUMMARY CARD -->
+    <section class="border-b border-hairline bg-canvas py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold-tint px-3.5 py-1 text-xs font-mono font-semibold text-gold-bright" data-i18n="heroBadge">
+              Скоро на itch.io • Drunightly Chonor
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.08]">
+              DrunOMell Interactive
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
+              Независимая студия игр и 2D-стратегий на Godot. Развиваем вселенную Друнофоджии (Drunofodzhia), публикуем новости разработки и готовим релиз Drunightly Chonor — скоро на itch.io.
+            </p>
+
+            <div class="h-px w-32 gold-rule"></div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#project"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-gold hover:bg-gold-bright text-canvas text-sm font-semibold px-5 py-3 transition-colors shadow-goldglow"
+              >
+                <span data-i18n="heroCtaPrimary">Смотреть Drunightly Chonor</span>
+                <span aria-hidden="true">→</span>
+              </a>
+
+              <a
+                href="#contacts"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-gold/60 bg-gold-tint hover:bg-gold/20 text-ink text-sm font-semibold px-5 py-3 transition-colors"
+                data-i18n="heroCtaContacts"
+              >
+                Способы связи
+              </a>
+
+              <button
+                type="button"
+                id="btn-open-devlog-modal"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-hairline bg-paper hover:border-gold text-ink text-sm font-medium px-4 py-3 transition-colors"
+                data-i18n="heroCtaDevlog"
+              >
+                Статус сборки
+              </button>
+            </div>
+          </div>
+
+          <!-- Clean Studio Summary Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-hairline bg-paper p-6 shadow-editorial space-y-5">
+              <div class="flex items-center justify-between gap-2 border-b border-hairline pb-3.5">
+                <div>
+                  <div class="text-sm font-bold text-ink">DrunOMell Interactive</div>
+                  <div class="font-mono text-[11px] text-muted" data-i18n="cardSub">
+                    Друнофоджия (Drunofodzhia) • Godot
+                  </div>
+                </div>
+                <span class="rounded-md border border-gold/45 bg-gold-tint px-2.5 py-1 font-mono text-[11px] font-semibold text-gold-bright whitespace-nowrap" data-i18n="itchBadgeShort">
+                  Скоро на itch.io
+                </span>
+              </div>
+
+              <div class="space-y-2.5 text-sm">
+                <div class="flex items-center justify-between py-1.5 border-b border-hairline/70">
+                  <span class="text-muted" data-i18n="metaScopeLabel">Формат студии</span>
+                  <span class="font-semibold text-ink" data-i18n="metaScopeVal">Несколько игровых проектов</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5 border-b border-hairline/70">
+                  <span class="text-muted" data-i18n="metaFlagshipLabel">Флагман</span>
+                  <span class="font-semibold text-ink">Drunightly Chonor</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5 border-b border-hairline/70">
+                  <span class="text-muted" data-i18n="metaWorldLabel">Вселенная</span>
+                  <span class="font-semibold text-ink" data-i18n="metaWorldVal">Друнофоджия (Drunofodzhia)</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5">
+                  <span class="text-muted" data-i18n="metaPlatformLabel">Площадка релиза</span>
+                  <span class="font-mono font-semibold text-gold-bright" data-i18n="metaPlatformVal">Скоро на itch.io</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STUDIO & UNIVERSE -->
+    <section id="universe" class="border-b border-hairline bg-paper py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <span class="font-mono text-xs uppercase tracking-widest text-gold" data-i18n="univEyebrow">
+              СТУДИЯ И ВСЕЛЕННАЯ
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink" data-i18n="univTitle">
+              Друнофоджия (Drunofodzhia) и подход студии
+            </h2>
+          </div>
+          <span class="font-mono text-xs rounded-lg border border-gold/45 bg-gold-tint px-3 py-1.5 text-gold-bright self-start sm:self-auto" data-i18n="itchBadgeShort">
+            Скоро на itch.io
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-xl border border-hairline bg-canvas p-5 space-y-2">
+            <div class="font-mono text-xs font-semibold text-gold">01 / WORLD</div>
+            <h3 class="text-base font-bold text-ink" data-i18n="u1Title">Мир Друнофоджии</h3>
+            <p class="text-sm text-muted leading-relaxed" data-i18n="u1Desc">
+              Ироничный стратегический сеттинг, где важны расчёт казны, выбор стойки и своевременный ответ сопернику.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-hairline bg-canvas p-5 space-y-2">
+            <div class="font-mono text-xs font-semibold text-gold">02 / MULTI-PROJECT</div>
+            <h3 class="text-base font-bold text-ink" data-i18n="u2Title">Несколько направлений игр</h3>
+            <p class="text-sm text-muted leading-relaxed" data-i18n="u2Desc">
+              DrunOMell Interactive развивает сразу несколько идей и экспериментов на Godot, объединяя их единым духом студии.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-hairline bg-canvas p-5 space-y-2">
+            <div class="font-mono text-xs font-semibold text-gold">03 / ITCH.IO</div>
+            <h3 class="text-base font-bold text-ink" data-i18n="u3Title">Курс на itch.io</h3>
+            <p class="text-sm text-muted leading-relaxed" data-i18n="u3Desc">
+              Готовим публикацию Drunightly Chonor на itch.io — проект скоро выйдет и откроет первые матчи игрокам.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FLAGSHIP GAME + COMPACT STANCE PREVIEW (VANGUARD / ECONOMY / COUNTER) -->
+    <section id="project" class="border-b border-hairline bg-canvas py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 space-y-4">
+            <div class="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold-tint px-3 py-1 font-mono text-xs font-semibold text-gold-bright" data-i18n="itchBadgeShort">
+              Скоро на itch.io
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+              Drunightly Chonor
+            </h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed" data-i18n="projDesc">
+              2D-стратегия во вселенной Друнофоджии (Drunofodzhia) на движке Godot — скоро на itch.io. Переключайте стойки отрядов, управляйте экономикой и подбирайте контр-решения под ситуацию на поле.
+            </p>
+            <div class="grid grid-cols-3 gap-3 pt-1">
+              <div class="rounded-xl border border-hairline bg-paper p-3">
+                <div class="font-mono text-[11px] font-bold text-gold" data-i18n="stanceVanguard">Vanguard</div>
+                <div class="text-xs text-muted mt-0.5" data-i18n="vanguardShort">Агрессивный прорыв</div>
+              </div>
+              <div class="rounded-xl border border-hairline bg-paper p-3">
+                <div class="font-mono text-[11px] font-bold text-gold" data-i18n="stanceEconomy">Economy</div>
+                <div class="text-xs text-muted mt-0.5" data-i18n="economyShort">Прирост золота в казну</div>
+              </div>
+              <div class="rounded-xl border border-hairline bg-paper p-3">
+                <div class="font-mono text-[11px] font-bold text-gold" data-i18n="stanceCounter">Counter</div>
+                <div class="text-xs text-muted mt-0.5" data-i18n="counterShort">Ответный удар и защита</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Interactive Stance Preview -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl border border-hairline bg-paper p-5 sm:p-6 shadow-editorial space-y-5">
+              <div class="flex items-center justify-between gap-2 border-b border-hairline pb-3.5">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-gold" data-i18n="simEyebrow">
+                    STANCE & ECONOMY PREVIEW
+                  </span>
+                  <h3 class="text-lg font-bold text-ink" data-i18n="simTitle">
+                    Стойки и экономика
+                  </h3>
+                </div>
+                <div class="font-mono text-xs rounded-lg border border-gold/45 bg-gold-tint px-3 py-1.5 text-ink">
+                  <span data-i18n="simGoldLabel">Золото</span>: <strong id="sim-gold" class="text-gold-bright">100</strong>g
+                </div>
+              </div>
+
+              <!-- 3 Stance Pills -->
+              <div class="grid grid-cols-3 gap-2" role="group" aria-label="Stance Selector">
+                <button
+                  type="button"
+                  id="pill-vanguard"
+                  data-stance="vanguard"
+                  class="stance-pill rounded-xl border border-gold bg-gold-tint px-3 py-2 text-left transition-all"
+                >
+                  <div class="text-xs sm:text-sm font-bold text-ink" data-i18n="stanceVanguard">Vanguard</div>
+                  <div class="font-mono text-[11px] text-gold-bright">-15g / +14%</div>
+                </button>
+
+                <button
+                  type="button"
+                  id="pill-economy"
+                  data-stance="economy"
+                  class="stance-pill rounded-xl border border-hairline bg-surface hover:border-gold/60 px-3 py-2 text-left transition-all"
+                >
+                  <div class="text-xs sm:text-sm font-bold text-ink" data-i18n="stanceEconomy">Economy</div>
+                  <div class="font-mono text-[11px] text-muted">+20g / +5%</div>
+                </button>
+
+                <button
+                  type="button"
+                  id="pill-counter"
+                  data-stance="counter"
+                  class="stance-pill rounded-xl border border-hairline bg-surface hover:border-gold/60 px-3 py-2 text-left transition-all"
+                >
+                  <div class="text-xs sm:text-sm font-bold text-ink" data-i18n="stanceCounter">Counter</div>
+                  <div class="font-mono text-[11px] text-muted">-5g / +10%</div>
+                </button>
+              </div>
+
+              <!-- Tempo Bar -->
+              <div class="rounded-xl border border-hairline bg-surface p-3.5 space-y-2">
+                <div class="flex items-center justify-between text-xs font-mono">
+                  <span class="text-muted" data-i18n="simTempoLabel">Темп раунда</span>
+                  <span id="sim-tempo-pct" class="font-bold text-ink">45%</span>
+                </div>
+                <div class="h-2.5 w-full rounded-full bg-canvas overflow-hidden">
+                  <div
+                    id="sim-tempo-bar"
+                    class="h-full rounded-full bg-gradient-to-r from-gold to-gold-bright transition-all duration-300"
+                    style="width: 45%"
+                  ></div>
+                </div>
+                <p id="sim-status-text" class="text-xs text-muted"></p>
+              </div>
+
+              <!-- Sim Controls -->
+              <div class="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  id="btn-sim-step"
+                  class="flex-1 rounded-xl bg-gold hover:bg-gold-bright text-canvas text-xs sm:text-sm font-semibold py-2.5 px-4 transition-colors"
+                  data-i18n="simStepBtn"
+                >
+                  Применить стойку
+                </button>
+                <button
+                  type="button"
+                  id="btn-sim-reset"
+                  class="rounded-xl border border-hairline bg-surface hover:bg-canvas text-muted hover:text-ink text-xs sm:text-sm font-medium py-2.5 px-3.5 transition-colors"
+                  data-i18n="simResetBtn"
+                >
+                  Сброс
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DEDICATED MULTI-PROJECT STUDIO CONTACT CHANNELS -->
+    <section id="contacts" class="border-b border-hairline bg-paper py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-4">
+          <div class="space-y-1">
+            <span class="font-mono text-xs uppercase tracking-widest text-gold" data-i18n="contactsEyebrow">
+              CONTACT CHANNELS
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink" data-i18n="contactsTitle">
+              Способы связи со студией
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-muted max-w-md" data-i18n="contactsSub">
+            Две актуальные площадки студии DrunOMell Interactive: страница на itch.io и официальный YouTube-канал.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Channel 1: itch.io -->
+          <div class="rounded-xl border border-hairline bg-canvas p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-gold" data-i18n="c1Tag">
+                ITCH.IO • СКОРО ВЫХОД
+              </div>
+              <h3 class="text-base font-bold text-ink" data-i18n="c1Title">
+                Страница студии на itch.io
+              </h3>
+              <p class="text-sm text-muted leading-relaxed" data-i18n="c1Desc">
+                Площадка релиза Drunightly Chonor (скоро на itch.io) и проектов DrunOMell Interactive.
+              </p>
+              <div class="pt-1 font-mono text-xs text-gold-bright break-all">http://drunomell-interactive.itch.io/</div>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-hairline">
+              <a
+                href="http://drunomell-interactive.itch.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-lg bg-gold hover:bg-gold-bright text-canvas px-3 py-1.5 text-xs font-mono font-semibold transition-colors"
+                data-i18n="openItchBtn"
+              >
+                Открыть itch.io →
+              </a>
+              <button
+                type="button"
+                data-copy-value="http://drunomell-interactive.itch.io/"
+                class="copy-channel-btn rounded-lg border border-gold/55 bg-gold-tint hover:bg-gold/20 px-3 py-1.5 text-xs font-mono font-semibold text-ink transition-colors"
+                data-i18n="copyLinkBtn"
+              >
+                Копировать ссылку
+              </button>
+            </div>
+          </div>
+
+          <!-- Channel 2: YouTube Studio Channel -->
+          <div class="rounded-xl border border-hairline bg-canvas p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-gold" data-i18n="c2Tag">
+                YOUTUBE • КАНАЛ СТУДИИ
+              </div>
+              <h3 class="text-base font-bold text-ink" data-i18n="c2Title">
+                Официальный YouTube-канал студии
+              </h3>
+              <p class="text-sm text-muted leading-relaxed" data-i18n="c2Desc">
+                Видеоматериалы и обновления по проектам DrunOMell Interactive.
+              </p>
+              <div class="pt-1 font-mono text-xs text-gold-bright break-all">https://www.youtube.com/channel/UCVec0m27pdSo99-jbO3LObg</div>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-hairline">
+              <a
+                href="https://www.youtube.com/channel/UCVec0m27pdSo99-jbO3LObg"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-lg bg-gold hover:bg-gold-bright text-canvas px-3 py-1.5 text-xs font-mono font-semibold transition-colors"
+                data-i18n="openYoutubeBtn"
+              >
+                Открыть YouTube →
+              </a>
+              <button
+                type="button"
+                data-copy-value="https://www.youtube.com/channel/UCVec0m27pdSo99-jbO3LObg"
+                class="copy-channel-btn rounded-lg border border-gold/55 bg-gold-tint hover:bg-gold/20 px-3 py-1.5 text-xs font-mono font-semibold text-ink transition-colors"
+                data-i18n="copyLinkBtn"
+              >
+                Копировать ссылку
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FILTERABLE LINK HUB -->
+    <section id="link-hub" class="border-b border-hairline bg-canvas py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-gold" data-i18n="hubEyebrow">
+              LINK HUB
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink mt-0.5" data-i18n="hubTitle">
+              Быстрые ссылки и каналы студии
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Link Hub Category Filters">
+            <button
+              type="button"
+              data-hub-filter="all"
+              class="hub-filter-btn rounded-lg bg-gold text-canvas px-3 py-1.5 text-xs font-mono font-semibold transition-colors"
+              data-i18n="filterAll"
+            >
+              Все
+            </button>
+            <button
+              type="button"
+              data-hub-filter="game"
+              class="hub-filter-btn rounded-lg border border-hairline bg-paper hover:border-gold text-muted hover:text-ink px-3 py-1.5 text-xs font-mono font-semibold transition-colors"
+              data-i18n="filterGame"
+            >
+              Игра
+            </button>
+            <button
+              type="button"
+              data-hub-filter="community"
+              class="hub-filter-btn rounded-lg border border-hairline bg-paper hover:border-gold text-muted hover:text-ink px-3 py-1.5 text-xs font-mono font-semibold transition-colors"
+              data-i18n="filterCommunity"
+            >
+              Сообщество
+            </button>
+          </div>
+        </div>
+
+        <div id="hub-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 7. ROADMAP -->
+    <section id="roadmap" class="border-b border-hairline bg-paper py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-gold" data-i18n="roadEyebrow">
+              ROADMAP
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink mt-0.5" data-i18n="roadTitle">
+              Этапы DrunOMell Interactive
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Roadmap Filter">
+            <button
+              type="button"
+              data-road-filter="all"
+              class="road-filter-btn rounded-lg bg-gold text-canvas px-3 py-1.5 text-xs font-mono font-semibold transition-colors"
+              data-i18n="roadAll"
+            >
+              Все
+            </button>
+            <button
+              type="button"
+              data-road-filter="now"
+              class="road-filter-btn rounded-lg border border-hairline bg-canvas hover:border-gold text-muted hover:text-ink px-3 py-1.5 text-xs font-mono font-semibold transition-colors"
+              data-i18n="roadNow"
+            >
+              Сейчас
+            </button>
+            <button
+              type="button"
+              data-road-filter="next"
+              class="road-filter-btn rounded-lg border border-hairline bg-canvas hover:border-gold text-muted hover:text-ink px-3 py-1.5 text-xs font-mono font-semibold transition-colors"
+              data-i18n="roadNext"
+            >
+              Скоро
+            </button>
+          </div>
+        </div>
+
+        <div id="roadmap-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section id="faq" class="bg-canvas py-14 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-gold" data-i18n="faqEyebrow">
+            FAQ
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink mt-0.5" data-i18n="faqTitle">
+            Частые вопросы
+          </h2>
+        </div>
+
+        <div id="faq-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="border-t border-hairline bg-paper py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
+      <div class="space-y-1">
+        <div class="font-bold text-sm text-ink">DrunOMell Interactive</div>
+        <div data-i18n="footerNote">Вселенная Друнофоджии (Drunofodzhia) • Drunightly Chonor скоро на itch.io</div>
+      </div>
+      <div>
+        © <span id="copyright-year">2026</span> DrunOMell Interactive. <span data-i18n="rights">Все права защищены.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hub Link Modal -->
+  <div
+    id="hub-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="hub-modal-title"
+  >
+    <div class="w-full max-w-md rounded-2xl border border-hairline bg-paper p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="hub-modal-tag" class="font-mono text-[11px] uppercase tracking-wider text-gold"></span>
+          <h3 id="hub-modal-title" class="text-xl font-bold text-ink mt-0.5"></h3>
+        </div>
+        <button
+          type="button"
+          id="btn-close-hub-modal"
+          class="rounded-lg border border-hairline px-2.5 py-1 text-xs font-mono text-muted hover:text-ink hover:bg-surface transition-colors"
+          aria-label="Close hub modal"
+        >
+          ✕
+        </button>
+      </div>
+      <p id="hub-modal-desc" class="text-sm text-muted leading-relaxed"></p>
+      <div id="hub-modal-url" class="rounded-xl border border-hairline bg-canvas p-3 font-mono text-xs text-gold-bright break-all"></div>
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button
+          type="button"
+          id="hub-modal-copy-btn"
+          class="rounded-xl border border-gold/60 bg-gold-tint hover:bg-gold/20 text-ink text-xs font-semibold px-4 py-2.5 transition-colors"
+          data-i18n="copyBtn"
+        >
+          Копировать
+        </button>
+        <a
+          id="hub-modal-visit-link"
+          href="#top"
+          class="rounded-xl bg-gold hover:bg-gold-bright text-canvas text-xs font-semibold px-4 py-2.5 transition-colors"
+          data-i18n="goBtn"
+        >
+          Перейти
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Studio / Status Modal -->
+  <div
+    id="info-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="info-modal-title"
+  >
+    <div class="w-full max-w-md rounded-2xl border border-hairline bg-paper p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="info-modal-badge" class="font-mono text-[11px] uppercase tracking-wider text-gold"></span>
+          <h3 id="info-modal-title" class="text-xl font-bold text-ink mt-0.5"></h3>
+        </div>
+        <button
+          type="button"
+          id="btn-close-info-modal"
+          class="rounded-lg border border-hairline px-2.5 py-1 text-xs font-mono text-muted hover:text-ink hover:bg-surface transition-colors"
+          aria-label="Close info modal"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="info-modal-body" class="text-sm text-muted leading-relaxed space-y-2.5"></div>
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <a
+          id="info-modal-jump"
+          href="#project"
+          class="rounded-xl border border-gold/60 bg-gold-tint hover:bg-gold/20 text-ink text-xs font-semibold px-4 py-2.5 transition-colors"
+          data-i18n="openProjectBtn"
+        >
+          К проекту
+        </a>
+        <button
+          type="button"
+          id="btn-info-modal-ok"
+          class="rounded-xl bg-gold hover:bg-gold-bright text-canvas text-xs font-semibold px-4 py-2.5 transition-colors"
+          data-i18n="okBtn"
+        >
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/channel/UCVec0m27pdSo99-jbO3LObg';
+    const ITCH_IO_URL = 'http://drunomell-interactive.itch.io/';
+
+    const translations = {
+      ru: {
+        navUniverse: 'О студии',
+        navProject: 'Drunightly Chonor',
+        navContacts: 'Способы связи',
+        navHub: 'Link Hub',
+        navRoadmap: 'Roadmap',
+        navFaq: 'FAQ',
+        headerStudioBtn: 'О студии',
+        heroBadge: 'Скоро на itch.io • Drunightly Chonor',
+        heroSubtitle:
+          'Независимая студия игр и 2D-стратегий на Godot. Развиваем вселенную Друнофоджии (Drunofodzhia), публикуем новости разработки и готовим релиз Drunightly Chonor — скоро на itch.io.',
+        heroCtaPrimary: 'Смотреть Drunightly Chonor',
+        heroCtaContacts: 'Способы связи',
+        heroCtaDevlog: 'Статус сборки',
+        cardSub: 'Друнофоджия (Drunofodzhia) • Godot',
+        itchBadgeShort: 'Скоро на itch.io',
+        metaScopeLabel: 'Формат студии',
+        metaScopeVal: 'Несколько игровых проектов',
+        metaFlagshipLabel: 'Флагман',
+        metaWorldLabel: 'Вселенная',
+        metaWorldVal: 'Друнофоджия (Drunofodzhia)',
+        metaPlatformLabel: 'Площадка релиза',
+        metaPlatformVal: 'Скоро на itch.io',
+        univEyebrow: 'СТУДИЯ И ВСЕЛЕННАЯ',
+        univTitle: 'Друнофоджия (Drunofodzhia) и подход студии',
+        u1Title: 'Мир Друнофоджии',
+        u1Desc: 'Ироничный стратегический сеттинг, где важны расчёт казны, выбор стойки и своевременный ответ сопернику.',
+        u2Title: 'Несколько направлений игр',
+        u2Desc: 'DrunOMell Interactive развивает сразу несколько идей и экспериментов на Godot, объединяя их единым духом студии.',
+        u3Title: 'Курс на itch.io',
+        u3Desc: 'Готовим публикацию Drunightly Chonor на itch.io — проект скоро выйдет и откроет первые матчи игрокам.',
+        projDesc:
+          '2D-стратегия во вселенной Друнофоджии (Drunofodzhia) на движке Godot — скоро на itch.io. Переключайте стойки отрядов, управляйте экономикой и подбирайте контр-решения под ситуацию на поле.',
+        stanceVanguard: 'Vanguard',
+        vanguardShort: 'Агрессивный прорыв',
+        stanceEconomy: 'Economy',
+        economyShort: 'Прирост золота в казну',
+        stanceCounter: 'Counter',
+        counterShort: 'Ответный удар и защита',
+        simEyebrow: 'STANCE & ECONOMY PREVIEW',
+        simTitle: 'Стойки и экономика',
+        simGoldLabel: 'Золото',
+        simTempoLabel: 'Темп раунда',
+        simStepBtn: 'Применить стойку',
+        simResetBtn: 'Сброс',
+        contactsEyebrow: 'CONTACT CHANNELS',
+        contactsTitle: 'Способы связи со студией',
+        contactsSub:
+          'Две актуальные площадки студии DrunOMell Interactive: страница на itch.io и официальный YouTube-канал.',
+        c1Tag: 'ITCH.IO • СКОРО ВЫХОД',
+        c1Title: 'Страница студии на itch.io',
+        c1Desc: 'Площадка релиза Drunightly Chonor (скоро на itch.io) и проектов DrunOMell Interactive.',
+        openItchBtn: 'Открыть itch.io →',
+        copyLinkBtn: 'Копировать ссылку',
+        c2Tag: 'YOUTUBE • КАНАЛ СТУДИИ',
+        c2Title: 'Официальный YouTube-канал студии',
+        c2Desc: 'Видеоматериалы и обновления по проектам DrunOMell Interactive.',
+        openYoutubeBtn: 'Открыть YouTube →',
+        hubEyebrow: 'LINK HUB',
+        hubTitle: 'Быстрые ссылки и каналы студии',
+        filterAll: 'Все',
+        filterGame: 'Игра',
+        filterCommunity: 'Сообщество',
+        roadEyebrow: 'ROADMAP',
+        roadTitle: 'Этапы DrunOMell Interactive',
+        roadAll: 'Все',
+        roadNow: 'Сейчас',
+        roadNext: 'Скоро',
+        faqEyebrow: 'FAQ',
+        faqTitle: 'Частые вопросы',
+        footerNote: 'Вселенная Друнофоджии (Drunofodzhia) • Drunightly Chonor скоро на itch.io',
+        rights: 'Все права защищены.',
+        copyBtn: 'Копировать',
+        goBtn: 'Перейти',
+        openProjectBtn: 'К проекту',
+        okBtn: 'Закрыть',
+        toastCopied: 'Скопировано в буфер обмена',
+      },
+      en: {
+        navUniverse: 'Studio',
+        navProject: 'Drunightly Chonor',
+        navContacts: 'Contacts',
+        navHub: 'Link Hub',
+        navRoadmap: 'Roadmap',
+        navFaq: 'FAQ',
+        headerStudioBtn: 'About',
+        heroBadge: 'Coming Soon to itch.io • Drunightly Chonor',
+        heroSubtitle:
+          'An independent studio making games and 2D strategies on Godot. Building the world of Drunofodzhia, sharing dev updates, and preparing Drunightly Chonor — coming soon to itch.io.',
+        heroCtaPrimary: 'View Drunightly Chonor',
+        heroCtaContacts: 'Contact Channels',
+        heroCtaDevlog: 'Build Status',
+        cardSub: 'Drunofodzhia (Друнофоджия) • Godot',
+        itchBadgeShort: 'Coming Soon to itch.io',
+        metaScopeLabel: 'Studio Format',
+        metaScopeVal: 'Multiple Game Projects',
+        metaFlagshipLabel: 'Flagship',
+        metaWorldLabel: 'Universe',
+        metaWorldVal: 'Drunofodzhia (Друнофоджия)',
+        metaPlatformLabel: 'Release Store',
+        metaPlatformVal: 'Coming Soon to itch.io',
+        univEyebrow: 'STUDIO & UNIVERSE',
+        univTitle: 'Drunofodzhia & Studio Approach',
+        u1Title: 'World of Drunofodzhia',
+        u1Desc: 'A witty tactical setting where treasury discipline, stance selection, and timely counter-plays decide the clash.',
+        u2Title: 'Multiple Game Directions',
+        u2Desc: 'DrunOMell Interactive explores several game ideas and experiments on Godot under one studio identity.',
+        u3Title: 'Heading to itch.io',
+        u3Desc: 'Preparing Drunightly Chonor for itch.io — the release is coming soon.',
+        projDesc:
+          'A 2D strategy set in Drunofodzhia (Друнофоджия) built in Godot — coming soon to itch.io. Switch stances, manage economy, and adapt with counter-plays.',
+        stanceVanguard: 'Vanguard',
+        vanguardShort: 'Aggressive push',
+        stanceEconomy: 'Economy',
+        economyShort: 'Treasury gold income',
+        stanceCounter: 'Counter',
+        counterShort: 'Reactive defense & strike',
+        simEyebrow: 'STANCE & ECONOMY PREVIEW',
+        simTitle: 'Stances & Economy',
+        simGoldLabel: 'Gold',
+        simTempoLabel: 'Round Tempo',
+        simStepBtn: 'Apply Stance',
+        simResetBtn: 'Reset',
+        contactsEyebrow: 'CONTACT CHANNELS',
+        contactsTitle: 'Studio Contact Channels',
+        contactsSub:
+          'The two studio channels for DrunOMell Interactive: the itch.io page and the official YouTube channel.',
+        c1Tag: 'ITCH.IO • COMING SOON',
+        c1Title: 'Studio Page on itch.io',
+        c1Desc: 'Release home for Drunightly Chonor (coming soon to itch.io) and DrunOMell Interactive titles.',
+        openItchBtn: 'Open itch.io →',
+        copyLinkBtn: 'Copy Link',
+        c2Tag: 'YOUTUBE • STUDIO CHANNEL',
+        c2Title: 'Official Studio YouTube Channel',
+        c2Desc: 'Videos and updates across DrunOMell Interactive projects.',
+        openYoutubeBtn: 'Open YouTube →',
+        hubEyebrow: 'LINK HUB',
+        hubTitle: 'Quick Links & Studio Channels',
+        filterAll: 'All',
+        filterGame: 'Game',
+        filterCommunity: 'Community',
+        roadEyebrow: 'ROADMAP',
+        roadTitle: 'DrunOMell Interactive Milestones',
+        roadAll: 'All',
+        roadNow: 'Now',
+        roadNext: 'Soon',
+        faqEyebrow: 'FAQ',
+        faqTitle: 'Frequently Asked Questions',
+        footerNote: 'Universe of Drunofodzhia (Друнофоджия) • Drunightly Chonor coming soon to itch.io',
+        rights: 'All rights reserved.',
+        copyBtn: 'Copy',
+        goBtn: 'Open',
+        openProjectBtn: 'To Project',
+        okBtn: 'Close',
+        toastCopied: 'Copied to clipboard',
+      },
+    };
+
+    const hubLinks = [
+      {
+        id: 'itch-studio',
+        category: 'game',
+        tagRu: 'ITCH.IO • СКОРО ВЫХОД',
+        tagEn: 'ITCH.IO • COMING SOON',
+        titleRu: 'Страница на itch.io',
+        titleEn: 'itch.io Page',
+        descRu: 'Страница DrunOMell Interactive на itch.io — Drunightly Chonor скоро выйдет.',
+        descEn: 'DrunOMell Interactive on itch.io — Drunightly Chonor coming soon.',
+        url: ITCH_IO_URL,
+        external: true,
+      },
+      {
+        id: 'yt-channel',
+        category: 'community',
+        tagRu: 'YOUTUBE • КАНАЛ СТУДИИ',
+        tagEn: 'YOUTUBE • STUDIO CHANNEL',
+        titleRu: 'YouTube-канал DrunOMell Interactive',
+        titleEn: 'DrunOMell Interactive YouTube Channel',
+        descRu: 'Официальный YouTube-канал студии DrunOMell Interactive.',
+        descEn: 'Official YouTube channel of DrunOMell Interactive.',
+        url: YOUTUBE_CHANNEL_URL,
+        external: true,
+      },
+    ];
+
+    const roadmapData = [
+      {
+        id: 'r1',
+        group: 'now',
+        badgeRu: 'СЕЙЧАС',
+        badgeEn: 'NOW',
+        titleRu: 'Баланс стоек и экономики',
+        titleEn: 'Stance & Economy Balance',
+        descRu: 'Настройка связок Vanguard, Economy и Counter в Godot.',
+        descEn: 'Tuning Vanguard, Economy, and Counter loops in Godot.',
+      },
+      {
+        id: 'r2',
+        group: 'now',
+        badgeRu: 'СЕЙЧАС',
+        badgeEn: 'NOW',
+        titleRu: 'Подготовка к itch.io',
+        titleEn: 'itch.io Readiness',
+        descRu: 'Сборка материалов и описание Drunightly Chonor перед запуском.',
+        descEn: 'Packaging builds and store copy for Drunightly Chonor.',
+      },
+      {
+        id: 'r3',
+        group: 'next',
+        badgeRu: 'СКОРО НА ITCH.IO',
+        badgeEn: 'SOON ON ITCH.IO',
+        titleRu: 'Релиз Drunightly Chonor',
+        titleEn: 'Drunightly Chonor Release',
+        descRu: 'Выход игры на itch.io и первые отзывы сообщества.',
+        descEn: 'Launch on itch.io and early community feedback.',
+      },
+      {
+        id: 'r4',
+        group: 'next',
+        badgeRu: 'ДАЛЕЕ',
+        badgeEn: 'NEXT',
+        titleRu: 'Развитие Друнофоджии и новых игр',
+        titleEn: 'Drunofodzhia & New Studio Titles',
+        descRu: 'Новые сценарии и следующие проекты DrunOMell Interactive.',
+        descEn: 'New scenarios and upcoming projects from DrunOMell Interactive.',
+      },
+    ];
+
+    const faqData = [
+      {
+        qRu: 'Когда выйдет Drunightly Chonor?',
+        qEn: 'When is Drunightly Chonor coming out?',
+        aRu: 'Drunightly Chonor скоро выйдет на itch.io. Актуальный статус и этапы подготовки отображаются в разделах проекта и Roadmap.',
+        aEn: 'Drunightly Chonor is coming soon to itch.io. Current status and milestones are shown in the project and roadmap sections.',
+      },
+      {
+        qRu: 'Почему есть отдельный блок «Способы связи»?',
+        qEn: 'Why is there a dedicated Contact Channels section?',
+        aRu: 'DrunOMell Interactive создаёт не одну игру, а развивает несколько проектов и направлений — поэтому каналы связи разделены по задачам и площадкам.',
+        aEn: 'DrunOMell Interactive builds more than one game across multiple tracks, so contact channels are separated by purpose and platform.',
+      },
+      {
+        qRu: 'Что значат стойки Vanguard, Economy и Counter?',
+        qEn: 'What do Vanguard, Economy, and Counter stances do?',
+        aRu: 'Vanguard ускоряет прорыв за счёт золота, Economy увеличивает казну, а Counter помогает отвечать на ходы соперника.',
+        aEn: 'Vanguard pushes tempo using gold, Economy grows treasury income, and Counter supports reactive play.',
+      },
+      {
+        qRu: 'Как называется студия?',
+        qEn: 'What is the studio name?',
+        aRu: 'Официальное название студии — DrunOMell Interactive.',
+        aEn: 'The official studio name is DrunOMell Interactive.',
+      },
+    ];
+
+    let lang = 'ru';
+    let activeFilter = 'all';
+    let activeRoad = 'all';
+    let sim = { gold: 100, stance: 'vanguard', tempo: 45 };
+    let toastTimer = null;
+
+    function resolveTargetUrl(rawUrl) {
+      if (!rawUrl) return `${window.location.origin}${window.location.pathname}`;
+      if (rawUrl.startsWith('http://') || rawUrl.startsWith('https://')) {
+        return rawUrl;
+      }
+      return `${window.location.origin}${window.location.pathname}${rawUrl}`;
+    }
+
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const label = document.getElementById('toast-message');
+      if (!banner || !label) return;
+      label.textContent = message;
+      banner.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function copyToClipboard(text) {
+      const valueToCopy = String(text || '');
+      if (!valueToCopy) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(valueToCopy).then(
+          () => showToast(translations[lang].toastCopied),
+          () => fallbackCopy(valueToCopy)
+        );
+      } else {
+        fallbackCopy(valueToCopy);
+      }
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+        showToast(translations[lang].toastCopied);
+      } catch (_err) {
+        showToast(text);
+      }
+    }
+
+    function setLanguage(nextLang) {
+      lang = nextLang === 'en' ? 'en' : 'ru';
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang') === lang;
+        btn.className = isActive
+          ? 'lang-btn px-2.5 py-1 text-xs font-mono font-semibold rounded-md bg-gold text-canvas transition-colors'
+          : 'lang-btn px-2.5 py-1 text-xs font-mono font-semibold rounded-md text-muted hover:text-ink transition-colors';
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (key && Object.prototype.hasOwnProperty.call(translations[lang], key)) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      renderHub();
+      renderRoadmap();
+      renderFaq();
+      updateSim();
+    }
+
+    function setMobileMenu(open) {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (!menu || !btn) return;
+      menu.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(Boolean(open)));
+    }
+
+    function selectStance(stance) {
+      if (!stance) return;
+      sim.stance = stance;
+      document.querySelectorAll('.stance-pill').forEach((pill) => {
+        const selected = pill.getAttribute('data-stance') === stance;
+        pill.className = selected
+          ? 'stance-pill rounded-xl border border-gold bg-gold-tint px-3 py-2 text-left transition-all'
+          : 'stance-pill rounded-xl border border-hairline bg-surface hover:border-gold/60 px-3 py-2 text-left transition-all';
+      });
+      updateSim();
+    }
+
+    function applyStanceStep() {
+      if (sim.stance === 'vanguard') {
+        sim.gold = Math.max(0, sim.gold - 15);
+        sim.tempo = Math.min(100, sim.tempo + 14);
+      } else if (sim.stance === 'economy') {
+        sim.gold += 20;
+        sim.tempo = Math.min(100, sim.tempo + 5);
+      } else {
+        sim.gold = Math.max(0, sim.gold - 5);
+        sim.tempo = Math.min(100, sim.tempo + 10);
+      }
+      updateSim();
+    }
+
+    function resetSim() {
+      sim = { gold: 100, stance: 'vanguard', tempo: 45 };
+      selectStance('vanguard');
+    }
+
+    function updateSim() {
+      const goldEl = document.getElementById('sim-gold');
+      const pctEl = document.getElementById('sim-tempo-pct');
+      const barEl = document.getElementById('sim-tempo-bar');
+      const statusEl = document.getElementById('sim-status-text');
+      if (goldEl) goldEl.textContent = String(sim.gold);
+      if (pctEl) pctEl.textContent = `${sim.tempo}%`;
+      if (barEl) barEl.style.width = `${sim.tempo}%`;
+      if (!statusEl) return;
+
+      if (lang === 'ru') {
+        if (sim.stance === 'vanguard') {
+          statusEl.textContent = 'Vanguard: давление на линию (+14% темпа, −15g).';
+        } else if (sim.stance === 'economy') {
+          statusEl.textContent = 'Economy: накопление казны (+20g золота, +5% темпа).';
+        } else {
+          statusEl.textContent = 'Counter: готовность к контр-ходу (+10% темпа, −5g).';
+        }
+      } else {
+        if (sim.stance === 'vanguard') {
+          statusEl.textContent = 'Vanguard: front-line push (+14% tempo, −15g).';
+        } else if (sim.stance === 'economy') {
+          statusEl.textContent = 'Economy: treasury buildup (+20g gold, +5% tempo).';
+        } else {
+          statusEl.textContent = 'Counter: reactive stance (+10% tempo, −5g).';
+        }
+      }
+    }
+
+    function filterHub(category) {
+      activeFilter = category || 'all';
+      document.querySelectorAll('.hub-filter-btn').forEach((btn) => {
+        const selected = btn.getAttribute('data-hub-filter') === activeFilter;
+        btn.className = selected
+          ? 'hub-filter-btn rounded-lg bg-gold text-canvas px-3 py-1.5 text-xs font-mono font-semibold transition-colors'
+          : 'hub-filter-btn rounded-lg border border-hairline bg-paper hover:border-gold text-muted hover:text-ink px-3 py-1.5 text-xs font-mono font-semibold transition-colors';
+      });
+      renderHub();
+    }
+
+    function renderHub() {
+      const grid = document.getElementById('hub-grid');
+      if (!grid) return;
+      const list = activeFilter === 'all' ? hubLinks : hubLinks.filter((item) => item.category === activeFilter);
+
+      grid.innerHTML = list.map((item) => {
+        const tag = lang === 'ru' ? item.tagRu : item.tagEn;
+        const title = lang === 'ru' ? item.titleRu : item.titleEn;
+        const desc = lang === 'ru' ? item.descRu : item.descEn;
+        const copyLabel = lang === 'ru' ? 'Копировать' : 'Copy';
+        const detailsLabel = lang === 'ru' ? 'Детали' : 'Details';
+        const openLabel = lang === 'ru' ? 'Перейти →' : 'Open →';
+        const targetAttrs = item.external ? 'target="_blank" rel="noopener noreferrer"' : '';
+
+        return `
+          <div class="rounded-xl border border-hairline bg-paper p-4 sm:p-5 flex flex-col justify-between hover:border-gold/70 transition-colors">
+            <div class="space-y-1.5">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-gold">${tag}</span>
+              <h3 class="text-base font-bold text-ink">${title}</h3>
+              <p class="text-sm text-muted leading-relaxed">${desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between gap-2">
+              <a href="${item.url}" ${targetAttrs} class="text-xs font-semibold text-gold-bright hover:text-gold transition-colors">${openLabel}</a>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-hub-details="${item.id}"
+                  class="hub-details-btn rounded-lg border border-hairline bg-canvas hover:border-gold px-2.5 py-1 text-xs font-mono text-muted hover:text-ink transition-colors"
+                >
+                  ${detailsLabel}
+                </button>
+                <button
+                  type="button"
+                  data-hub-copy="${item.url}"
+                  class="hub-copy-btn rounded-lg border border-gold/50 bg-gold-tint hover:bg-gold/20 px-2.5 py-1 text-xs font-mono font-semibold text-ink transition-colors"
+                >
+                  ${copyLabel}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openHubModal(id) {
+      const item = hubLinks.find((h) => h.id === id);
+      const modal = document.getElementById('hub-modal');
+      const tagEl = document.getElementById('hub-modal-tag');
+      const titleEl = document.getElementById('hub-modal-title');
+      const descEl = document.getElementById('hub-modal-desc');
+      const urlEl = document.getElementById('hub-modal-url');
+      const visit = document.getElementById('hub-modal-visit-link');
+      const copyBtn = document.getElementById('hub-modal-copy-btn');
+      if (!item || !modal || !tagEl || !titleEl || !descEl || !urlEl || !visit || !copyBtn) return;
+
+      const resolvedUrl = resolveTargetUrl(item.url);
+      tagEl.textContent = lang === 'ru' ? item.tagRu : item.tagEn;
+      titleEl.textContent = lang === 'ru' ? item.titleRu : item.titleEn;
+      descEl.textContent = lang === 'ru' ? item.descRu : item.descEn;
+      urlEl.textContent = resolvedUrl;
+
+      visit.href = item.url;
+      if (item.external) {
+        visit.setAttribute('target', '_blank');
+        visit.setAttribute('rel', 'noopener noreferrer');
+      } else {
+        visit.removeAttribute('target');
+        visit.removeAttribute('rel');
+      }
+      visit.onclick = () => closeHubModal();
+      copyBtn.onclick = () => copyToClipboard(resolvedUrl);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHubModal() {
+      const modal = document.getElementById('hub-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openInfoModal(kind) {
+      const modal = document.getElementById('info-modal');
+      const badge = document.getElementById('info-modal-badge');
+      const title = document.getElementById('info-modal-title');
+      const body = document.getElementById('info-modal-body');
+      const jump = document.getElementById('info-modal-jump');
+      if (!modal || !badge || !title || !body || !jump) return;
+
+      jump.removeAttribute('target');
+      jump.removeAttribute('rel');
+
+      if (kind === 'status') {
+        badge.textContent = lang === 'ru' ? 'СТАТУС СБОРКИ' : 'BUILD STATUS';
+        title.textContent = lang === 'ru' ? 'Drunightly Chonor — Скоро на itch.io' : 'Drunightly Chonor — Coming Soon to itch.io';
+        jump.href = '#roadmap';
+        body.innerHTML = lang === 'ru'
+          ? '<p>Проект <strong>Drunightly Chonor</strong> во вселенной <strong>Друнофоджии (Drunofodzhia)</strong> на Godot готовится к релизу на <strong>itch.io</strong>.</p>'
+          : '<p><strong>Drunightly Chonor</strong> set in <strong>Drunofodzhia</strong> on Godot is being prepared for release on <strong>itch.io</strong>.</p>';
+      } else if (kind === 'feedback') {
+        badge.textContent = lang === 'ru' ? 'ОБРАТНАЯ СВЯЗЬ' : 'PLAYER FEEDBACK';
+        title.textContent = lang === 'ru' ? 'Площадки DrunOMell Interactive' : 'DrunOMell Interactive Channels';
+        jump.href = '#contacts';
+        body.innerHTML = lang === 'ru'
+          ? '<p>Актуальные ссылки студии: <strong>itch.io</strong> и официальный <strong>YouTube-канал</strong> в разделе «Способы связи».</p>'
+          : '<p>Available studio links: <strong>itch.io</strong> and the official <strong>YouTube channel</strong> in Contact Channels.</p>';
+      } else {
+        badge.textContent = 'DRUNOMELL INTERACTIVE';
+        title.textContent = lang === 'ru' ? 'О студии DrunOMell Interactive' : 'About DrunOMell Interactive';
+        jump.href = '#project';
+        body.innerHTML = lang === 'ru'
+          ? '<p><strong>DrunOMell Interactive</strong> — независимая студия, развивающая несколько игровых проектов, вселенную <strong>Друнофоджии (Drunofodzhia)</strong> и игру <strong>Drunightly Chonor</strong> — скоро на <strong>itch.io</strong>.</p>'
+          : '<p><strong>DrunOMell Interactive</strong> is an independent studio building multiple game projects, <strong>Drunofodzhia</strong>, and <strong>Drunightly Chonor</strong> — coming soon to <strong>itch.io</strong>.</p>';
+      }
+
+      jump.onclick = () => closeInfoModal();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInfoModal() {
+      const modal = document.getElementById('info-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function filterRoadmap(phase) {
+      activeRoad = phase || 'all';
+      document.querySelectorAll('.road-filter-btn').forEach((btn) => {
+        const selected = btn.getAttribute('data-road-filter') === activeRoad;
+        btn.className = selected
+          ? 'road-filter-btn rounded-lg bg-gold text-canvas px-3 py-1.5 text-xs font-mono font-semibold transition-colors'
+          : 'road-filter-btn rounded-lg border border-hairline bg-canvas hover:border-gold text-muted hover:text-ink px-3 py-1.5 text-xs font-mono font-semibold transition-colors';
+      });
+      renderRoadmap();
+    }
+
+    function renderRoadmap() {
+      const grid = document.getElementById('roadmap-grid');
+      if (!grid) return;
+      const items = activeRoad === 'all' ? roadmapData : roadmapData.filter((r) => r.group === activeRoad);
+
+      grid.innerHTML = items.map((item) => {
+        const badge = lang === 'ru' ? item.badgeRu : item.badgeEn;
+        const title = lang === 'ru' ? item.titleRu : item.titleEn;
+        const desc = lang === 'ru' ? item.descRu : item.descEn;
+        const isNow = item.group === 'now';
+
+        return `
+          <div class="rounded-xl border ${isNow ? 'border-gold/65' : 'border-hairline'} bg-canvas p-4 sm:p-5 space-y-2">
+            <span class="inline-block rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold ${
+              isNow
+                ? 'bg-gold-tint text-gold-bright border border-gold/40'
+                : 'bg-surface text-muted'
+            }">${badge}</span>
+            <h3 class="text-base font-bold text-ink">${title}</h3>
+            <p class="text-sm text-muted leading-relaxed">${desc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFaq() {
+      const list = document.getElementById('faq-list');
+      if (!list) return;
+
+      list.innerHTML = faqData.map((item, index) => {
+        const q = lang === 'ru' ? item.qRu : item.qEn;
+        const a = lang === 'ru' ? item.aRu : item.aEn;
+        const isOpen = index === 0;
+
+        return `
+          <div class="accordion-item rounded-xl border border-hairline bg-paper" data-open="${isOpen}">
+            <button
+              type="button"
+              class="faq-trigger w-full flex items-center justify-between gap-4 px-4 py-3.5 text-left font-semibold text-sm text-ink hover:text-gold-bright transition-colors"
+              aria-expanded="${isOpen}"
+            >
+              <span>${q}</span>
+              <span class="accordion-chevron font-mono text-sm text-muted shrink-0">⌄</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-4 pb-3.5 pt-2.5 border-t border-hairline/70 text-sm text-muted leading-relaxed">
+                  ${a}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function bindAllControls() {
+      document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+        const menu = document.getElementById('mobile-menu');
+        setMobileMenu(menu ? menu.classList.contains('hidden') : false);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
+      });
+
+      document.getElementById('btn-open-studio-modal')?.addEventListener('click', () => openInfoModal('studio'));
+      document.getElementById('btn-open-devlog-modal')?.addEventListener('click', () => openInfoModal('status'));
+      document.getElementById('btn-open-feedback-modal')?.addEventListener('click', () => openInfoModal('feedback'));
+      document.getElementById('btn-close-info-modal')?.addEventListener('click', closeInfoModal);
+      document.getElementById('btn-info-modal-ok')?.addEventListener('click', closeInfoModal);
+      document.getElementById('btn-close-hub-modal')?.addEventListener('click', closeHubModal);
+
+      document.querySelectorAll('.copy-channel-btn').forEach((btn) => {
+        btn.addEventListener('click', () => copyToClipboard(btn.getAttribute('data-copy-value')));
+      });
+
+      document.querySelectorAll('.stance-pill').forEach((pill) => {
+        pill.addEventListener('click', () => selectStance(pill.getAttribute('data-stance')));
+      });
+      document.getElementById('btn-sim-step')?.addEventListener('click', applyStanceStep);
+      document.getElementById('btn-sim-reset')?.addEventListener('click', resetSim);
+
+      document.querySelectorAll('.hub-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => filterHub(btn.getAttribute('data-hub-filter')));
+      });
+
+      document.getElementById('hub-grid')?.addEventListener('click', (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+        const detailsBtn = target.closest('.hub-details-btn');
+        if (detailsBtn) {
+          openHubModal(detailsBtn.getAttribute('data-hub-details'));
+          return;
+        }
+        const copyBtn = target.closest('.hub-copy-btn');
+        if (copyBtn) {
+          copyToClipboard(resolveTargetUrl(copyBtn.getAttribute('data-hub-copy')));
+        }
+      });
+
+      document.querySelectorAll('.road-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => filterRoadmap(btn.getAttribute('data-road-filter')));
+      });
+
+      document.getElementById('faq-list')?.addEventListener('click', (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+        const trigger = target.closest('.faq-trigger');
+        if (!trigger) return;
+        const item = trigger.closest('.accordion-item');
+        if (!item) return;
+        const nextOpen = item.getAttribute('data-open') !== 'true';
+        item.setAttribute('data-open', String(nextOpen));
+        trigger.setAttribute('aria-expanded', String(nextOpen));
+      });
+
+      document.getElementById('hub-modal')?.addEventListener('click', (event) => {
+        if (event.target instanceof Element && event.target.id === 'hub-modal') closeHubModal();
+      });
+      document.getElementById('info-modal')?.addEventListener('click', (event) => {
+        if (event.target instanceof Element && event.target.id === 'info-modal') closeInfoModal();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeHubModal();
+          closeInfoModal();
+          setMobileMenu(false);
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('copyright-year');
+      if (yearEl) {
+        yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+      }
+      bindAllControls();
+      renderHub();
+      renderRoadmap();
+      renderFaq();
+      updateSim();
+    });
+  </script>
+</body>
+</html>
