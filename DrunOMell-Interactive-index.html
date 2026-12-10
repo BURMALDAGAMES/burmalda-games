@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DrunOMell Interactive — Независимая студия и Drunightly Chonor</title>
+  <style>
+    :root {
+      --bg: #0A0A0C;
+      --surface: #121215;
+      --surface-alt: #1A1A1F;
+      --ink: #FFFFFF;
+      --muted: #B6B6C2;
+      --border: #2B2B33;
+      --gold: #E5B129;
+      --gold-soft: rgba(229, 177, 41, 0.14);
+      --dark-grid-bg: #070709;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 14px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 1rem;
+    }
+
+    .dm-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(229, 177, 41, 0.35);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-lead {
+      font-size: 1.04rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 60ch;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: #FFFFFF;
+      color: #0A0A0C;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      color: #0A0A0C;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      border-color: var(--gold);
+    }
+
+    .btn-small {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Mascot Card */
+    .mascot-card {
+      background: var(--dark-grid-bg);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border-radius: var(--radius);
+      padding: 18px;
+      color: #FFFFFF;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .mascot-stage {
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    .mascot-stage img {
+      max-width: 100%;
+      max-height: 250px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .mascot-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-top: 6px;
+      max-width: 68ch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .info-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .info-val {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-top: 2px;
+    }
+
+    /* Game Spotlight */
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .status-pill {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(229, 177, 41, 0.35);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: #0A0A0C;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .mini-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .mini-box h4 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      color: #FFFFFF;
+    }
+
+    .mini-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Stickman / Project Example Arena */
+    .arena-wrap {
+      margin-top: 22px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .arena-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .arena-title {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .arena-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .stance-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stance-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stance-btn.active {
+      background: var(--gold);
+      color: #0A0A0C;
+      border-color: var(--gold);
+    }
+
+    #stickMiner, #stickFighter1, #stickFighter2, #stickEnemy {
+      transition: transform 0.35s ease;
+    }
+
+    .battlefield-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0F0F13;
+    }
+
+    .stick-roster {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .stick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stick-card svg {
+      width: 48px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+
+    .stick-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .stick-role {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Links Hub */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .link-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .link-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .link-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(229, 177, 41, 0.3);
+      margin-bottom: 8px;
+    }
+
+    .link-badge.pending {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .link-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+
+    .link-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .copy-hint {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+      min-height: 1.1em;
+    }
+
+    /* Roadmap & News & FAQ */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .news-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .news-meta {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    details.faq-item[open] {
+      border-color: rgba(229, 177, 41, 0.5);
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Status Notice Box */
+    .status-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .close-btn {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 38px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .about-grid,
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand-logo">
+        <span class="dm-badge">D/M</span>
+        <span>DrunOMell Interactive</span>
+      </a>
+      <nav>
+        <a href="#about" data-i18n="nav_about">О студии</a>
+        <a href="#game" data-i18n="nav_game">Drunightly Chonor</a>
+        <a href="#links" data-i18n="nav_links">Ссылки</a>
+        <a href="#roadmap" data-i18n="nav_roadmap">Этапы</a>
+        <a href="#news" data-i18n="nav_news">Новости</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <button class="lang-btn" id="langToggle" type="button">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="hero_eyebrow">Независимая игровая студия</span>
+          <h1 data-i18n="hero_title">DrunOMell Interactive — миры, мемы и тактика из Друнофоджии.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Авторская инди-студия, где рождаются необычные игры, мемный юмор и собственные вселенные. Главный проект в работе — 2D-стратегия <strong>Drunightly Chonor</strong> во вселенной <strong>Друнофоджии</strong>.
+          </p>
+          <div class="btn-row">
+            <a href="#game" class="btn btn-primary" data-i18n="cta_game">Смотреть Drunightly Chonor</a>
+            <a href="#links" class="btn btn-secondary" data-i18n="cta_links">Хаб ссылок</a>
+          </div>
+          <div class="tags">
+            <span class="tag">Godot Engine</span>
+            <span class="tag" data-i18n="tag_genre">2D Стратегия</span>
+            <span class="tag" data-i18n="tag_universe">Вселенная Друнофоджия</span>
+            <span class="tag">GitHub Pages</span>
+          </div>
+        </div>
+
+        <!-- Mascot Block -->
+        <div class="mascot-card">
+          <div class="mascot-stage">
+            <img
+              src="assets/studio-mascot.webp"
+              alt="Маскот студии DrunOMell Interactive"
+            />
+          </div>
+          <div class="mascot-footer">
+            <span data-i18n="mascot_caption">Маскот студии DrunOMell Interactive</span>
+            <span>assets/studio-mascot.webp</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Studio -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="about_kicker">Кто мы</div>
+          <h2 data-i18n="about_title">О студии DrunOMell Interactive</h2>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <p data-i18n="about_p1" style="margin-bottom: 12px;">
+              Привет! Это небольшая независимая студия из России. Здесь делаются игры, тестируются необычные механики, пишется код и собирается собственный мемный лор без корпоративного пафоса.
+            </p>
+            <p data-i18n="about_p2" style="color: var(--muted);">
+              Главная цель сейчас — довести <strong>Drunightly Chonor</strong> до крепкого играбельного состояния, показать живые кадры разработки и развивать вселенную Друнофоджии.
+            </p>
+            <div class="stats-strip">
+              <div class="stat-box">
+                <div class="stat-num">2D / RTS</div>
+                <div class="stat-label" data-i18n="stat_1">Жанр флагмана</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">RU / EN</div>
+                <div class="stat-label" data-i18n="stat_2">Поддержка языков</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">WIP</div>
+                <div class="stat-label" data-i18n="stat_3">Активная сборка</div>
+              </div>
+            </div>
+          </div>
+          <div class="card info-list">
+            <div class="info-item">
+              <div class="info-label" data-i18n="lbl_format">Формат</div>
+              <div class="info-val" data-i18n="val_format">Независимая инди-студия</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label" data-i18n="lbl_focus">Фокус</div>
+              <div class="info-val" data-i18n="val_focus">2D-стратегии · Мемы · Геймдев</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label" data-i18n="lbl_flagship">Флагман</div>
+              <div class="info-val">Drunightly Chonor</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Spotlight -->
+    <section id="game">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="game_kicker">Флагманский проект</div>
+          <h2>Drunightly Chonor</h2>
+          <p class="section-sub" data-i18n="game_sub">
+            Мемная 2D-стратегия в духе классических битв со статуями и добычей ресурсов во вселенной Друнофоджии.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="game-header">
+            <div>
+              <h3 style="font-size: 1.35rem; margin-bottom: 4px;" data-i18n="game_card_title">
+                Битва за статую и абсурд Друнофоджии
+              </h3>
+              <p style="color: var(--muted); font-size: 0.95rem;" data-i18n="game_card_desc">
+                Управляй экономикой, переключай боевые стойки армии, собирай мемные отряды и защищай свою святыню от натиска соперников.
+              </p>
+            </div>
+            <span class="status-pill" data-i18n="game_status">В разработке · Steam — скоро</span>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="tactics" type="button" data-i18n="tab_tactics">Тактика и стойки</button>
+            <button class="tab-btn" data-tab="units" type="button" data-i18n="tab_units">Мемные отряды</button>
+            <button class="tab-btn" data-tab="world" type="button" data-i18n="tab_world">Мир Друнофоджии</button>
+            <button class="tab-btn" data-tab="tech" type="button" data-i18n="tab_tech">Сборка и движок</button>
+          </div>
+
+          <div class="tab-panel active" id="panel-tactics">
+            <div class="feature-grid">
+              <div class="mini-box">
+                <h4 data-i18n="tac_1_t">Добыча и экономика</h4>
+                <p data-i18n="tac_1_d">Балансируй между быстрым сбором ресурсов и наймом армии, чтобы не захлебнуться на старте.</p>
+              </div>
+              <div class="mini-box">
+                <h4 data-i18n="tac_2_t">Команды армии</h4>
+                <p data-i18n="tac_2_d">Переключай поведение войск: от экономного сбора и глухой обороны у статуи до массового наступления.</p>
+              </div>
+              <div class="mini-box">
+                <h4 data-i18n="tac_3_t">Битвы статуй</h4>
+                <p data-i18n="tac_3_d">Каждый матч — проверка темпа: пробей линию обороны врага и снеси его статую раньше, чем рухнет твоя.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-units">
+            <div class="feature-grid">
+              <div class="mini-box">
+                <h4 data-i18n="unit_1_t">Работяги / Копатели</h4>
+                <p data-i18n="unit_1_d">Основа экономики: таскают ресурсы, но при запахе серьёзных разборок предпочитают отступить.</p>
+              </div>
+              <div class="mini-box">
+                <h4 data-i18n="unit_2_t">Бойцы линии</h4>
+                <p data-i18n="unit_2_d">Мемные штурмовики, стрелки и крепкие щитоносцы — каждый со своей ролью в строю и характером.</p>
+              </div>
+              <div class="mini-box">
+                <h4 data-i18n="unit_3_t">Особые юниты и боссы</h4>
+                <p data-i18n="unit_3_d">Дорогостоящие тяжёлые бойцы и необычные противники, способные перевернуть ход затяжного боя.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-world">
+            <div class="feature-grid">
+              <div class="mini-box">
+                <h4 data-i18n="world_1_t">Друнофоджия</h4>
+                <p data-i18n="world_1_d">Свой абсурдный мир с локальными приколами, фракциями, сезонами и историями, которые раскрываются прямо в боях.</p>
+              </div>
+              <div class="mini-box">
+                <h4 data-i18n="world_2_t">Кампания и сезоны</h4>
+                <p data-i18n="world_2_d">Постепенное прохождение с новыми условиями, противниками и мемными ситуациями вместо скучного однообразия.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-tech">
+            <div class="feature-grid">
+              <div class="mini-box">
+                <h4 data-i18n="tech_1_t">Архитектура в Godot</h4>
+                <p data-i18n="tech_1_d">Модульные сцены юнитов, статуй и экономики позволяют быстро добавлять новые отряды и править баланс.</p>
+              </div>
+              <div class="mini-box">
+                <h4 data-i18n="tech_2_t">Читаемость 2D-боя</h4>
+                <p data-i18n="tech_2_d">Чёткие силуэты на линии фронта, понятные команды стойкам и быстрая обратная связь при стычках.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stickman Project Example Arena -->
+          <div class="arena-wrap">
+            <div class="arena-top">
+              <div>
+                <div class="arena-title" data-i18n="arena_title">Пример сцены проекта — человечки и статуи Друнофоджии</div>
+                <div class="arena-sub" id="stanceHint" data-i18n="stance_attack_desc">
+                  Режим «Атака»: человечки-бойцы выдвигаются вперёд к вражеской статуе, а копатель добывает ресурсы.
+                </div>
+              </div>
+              <div class="stance-controls">
+                <button class="stance-btn active" type="button" data-stance="attack" data-i18n="stance_attack">Атака</button>
+                <button class="stance-btn" type="button" data-stance="defend" data-i18n="stance_defend">Оборона</button>
+                <button class="stance-btn" type="button" data-stance="mine" data-i18n="stance_mine">Экономика</button>
+              </div>
+            </div>
+
+            <svg class="battlefield-svg" viewBox="0 0 880 220" role="img" aria-label="Пример боя человечков и статуй в Drunightly Chonor">
+              <!-- Sky & Horizon -->
+              <rect x="0" y="0" width="880" height="172" fill="#0F0F13" />
+              <line x1="0" y1="172" x2="880" y2="172" stroke="#FFFFFF" stroke-width="3" />
+              <rect x="0" y="172" width="880" height="48" fill="#17171C" />
+
+              <!-- Resource Vein (Left-Middle) -->
+              <polygon points="240,172 254,150 272,155 282,172" fill="#E5B129" stroke="#0A0A0C" stroke-width="2.5" />
+              <text x="261" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#E5B129">РУДА</text>
+
+              <!-- Player Statue (Left) -->
+              <rect x="48" y="156" width="52" height="16" rx="3" fill="#2A2A32" stroke="#FFFFFF" stroke-width="2" />
+              <polygon points="58,156 66,94 82,94 90,156" fill="#E9E4D8" stroke="#0A0A0C" stroke-width="2.5" />
+              <circle cx="74" cy="78" r="13" fill="#E5B129" stroke="#0A0A0C" stroke-width="2.5" />
+              <path d="M68 65 L74 52 L82 62" fill="#C92A2A" stroke="#0A0A0C" stroke-width="2" />
+              <text x="74" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">СТАТУЯ</text>
+
+              <!-- Enemy Statue (Right) -->
+              <rect x="780" y="156" width="52" height="16" rx="3" fill="#2A2A32" stroke="#FFFFFF" stroke-width="2" />
+              <polygon points="790,156 798,94 814,94 822,156" fill="#E9E4D8" stroke="#0A0A0C" stroke-width="2.5" />
+              <circle cx="806" cy="78" r="13" fill="#E03131" stroke="#0A0A0C" stroke-width="2.5" />
+              <polygon points="798,66 806,50 814,66" fill="#FFFFFF" />
+              <text x="806" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">ВРАГ</text>
+
+              <!-- Stickman Miner -->
+              <g id="stickMiner" transform="translate(245, 118)">
+                <circle cx="0" cy="0" r="8" fill="#FFFFFF" stroke="#E5B129" stroke-width="2.5" />
+                <line x1="0" y1="8" x2="0" y2="32" stroke="#FFFFFF" stroke-width="3" />
+                <line x1="0" y1="32" x2="-9" y2="54" stroke="#FFFFFF" stroke-width="3" />
+                <line x1="0" y1="32" x2="9" y2="54" stroke="#FFFFFF" stroke-width="3" />
+                <line x1="0" y1="14" x2="15" y2="22" stroke="#FFFFFF" stroke-width="3" />
+                <line x1="15" y1="22" x2="24" y2="34" stroke="#E5B129" stroke-width="3" />
+              </g>
+
+              <!-- Stickman Fighter 1 -->
+              <g id="stickFighter1" transform="translate(470, 118)">
+                <circle cx="0" cy="0" r="8" fill="#FFFFFF" stroke="#E5B129" stroke-width="2.5" />
+                <path d="M-8 -2 Q0 -13 8 -2 Z" fill="#E5B129" stroke="#FFFFFF" stroke-width="1.5" />
+                <line x1="0" y1="8" x2="0" y2="32" stroke="#FFFFFF" stroke-width="3" />
+                <line x1="0" y1="32" x2="-10" y2="54" stroke="#FFFFFF" stroke-width="3" />
+                <line x1="0" y1="32" x2="10" y2="54" stroke="#FFFFFF" stroke-width="3" />
+                <line x1="0" y1="14" x2="16" y2="10" stroke="#FFFFFF" stroke-width="3" />
+                <line x1="16" y1="10" x2="32" y2="-4" stroke="#E5B129" stroke-width="3" />
+              </g>
+
+              <!-- Stickman Fighter 2 -->
+              <g id="stickFighter2" transform="translate(530, 118)">
+                <circle cx="0" cy="0" r="8" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.5" />
+                <line x1="0" y1="8" x2="0" y2="32" stroke="#FFFFFF" stroke-width="3" />
+                <line x1="0" y1="32" x2="-9" y2="54" stroke="#FFFFFF" stroke-width="3" />
+                <line x1="0" y1="32" x2="9" y2="54" stroke="#FFFFFF" stroke-width="3" />
+                <line x1="0" y1="15" x2="14" y2="18" stroke="#FFFFFF" stroke-width="3" />
+                <circle cx="18" cy="18" r="10" fill="#1A1A1F" stroke="#E5B129" stroke-width="2.5" />
+              </g>
+
+              <!-- Enemy Stickman -->
+              <g id="stickEnemy" transform="translate(615, 118)">
+                <circle cx="0" cy="0" r="8" fill="#FF6B6B" stroke="#FFFFFF" stroke-width="2.5" />
+                <line x1="0" y1="8" x2="0" y2="32" stroke="#FF6B6B" stroke-width="3" />
+                <line x1="0" y1="32" x2="-9" y2="54" stroke="#FF6B6B" stroke-width="3" />
+                <line x1="0" y1="32" x2="9" y2="54" stroke="#FF6B6B" stroke-width="3" />
+                <line x1="0" y1="14" x2="-16" y2="10" stroke="#FF6B6B" stroke-width="3" />
+                <line x1="-16" y1="10" x2="-30" y2="-2" stroke="#E5B129" stroke-width="3" />
+              </g>
+            </svg>
+
+            <div class="stick-roster">
+              <div class="stick-card">
+                <svg viewBox="0 0 48 58">
+                  <circle cx="20" cy="12" r="7" fill="#FFF" stroke="#E5B129" stroke-width="2.5" />
+                  <line x1="20" y1="19" x2="20" y2="38" stroke="#FFF" stroke-width="2.5" />
+                  <line x1="20" y1="38" x2="12" y2="53" stroke="#FFF" stroke-width="2.5" />
+                  <line x1="20" y1="38" x2="28" y2="53" stroke="#FFF" stroke-width="2.5" />
+                  <line x1="20" y1="24" x2="33" y2="29" stroke="#FFF" stroke-width="2.5" />
+                  <line x1="33" y1="29" x2="41" y2="39" stroke="#E5B129" stroke-width="2.5" />
+                </svg>
+                <div>
+                  <div class="stick-name" data-i18n="sc_1_n">Человечек-копатель</div>
+                  <div class="stick-role" data-i18n="sc_1_r">Добывает руду на экономику</div>
+                </div>
+              </div>
+
+              <div class="stick-card">
+                <svg viewBox="0 0 48 58">
+                  <circle cx="20" cy="12" r="7" fill="#FFF" stroke="#E5B129" stroke-width="2.5" />
+                  <path d="M13 10 Q20 2 27 10 Z" fill="#E5B129" stroke="#FFF" stroke-width="1.5" />
+                  <line x1="20" y1="19" x2="20" y2="38" stroke="#FFF" stroke-width="2.5" />
+                  <line x1="20" y1="38" x2="12" y2="53" stroke="#FFF" stroke-width="2.5" />
+                  <line x1="20" y1="38" x2="28" y2="53" stroke="#FFF" stroke-width="2.5" />
+                  <line x1="20" y1="24" x2="34" y2="18" stroke="#FFF" stroke-width="2.5" />
+                  <line x1="34" y1="18" x2="44" y2="8" stroke="#E5B129" stroke-width="2.5" />
+                </svg>
+                <div>
+                  <div class="stick-name" data-i18n="sc_2_n">Человечек-боец</div>
+                  <div class="stick-role" data-i18n="sc_2_r">Идёт в строй и бьёт врага</div>
+                </div>
+              </div>
+
+              <div class="stick-card">
+                <svg viewBox="0 0 48 58">
+                  <circle cx="18" cy="12" r="7" fill="#FFF" stroke="#FFF" stroke-width="2.5" />
+                  <line x1="18" y1="19" x2="18" y2="38" stroke="#FFF" stroke-width="2.5" />
+                  <line x1="18" y1="38" x2="11" y2="53" stroke="#FFF" stroke-width="2.5" />
+                  <line x1="18" y1="38" x2="25" y2="53" stroke="#FFF" stroke-width="2.5" />
+                  <circle cx="31" cy="28" r="9" fill="#1A1A1F" stroke="#E5B129" stroke-width="2.5" />
+                </svg>
+                <div>
+                  <div class="stick-name" data-i18n="sc_3_n">Человечек со щитом</div>
+                  <div class="stick-role" data-i18n="sc_3_r">Держит линию и статую</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Links Hub -->
+    <section id="links">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="links_kicker">Навигация и площадки</div>
+          <h2 data-i18n="links_title">Ссылки DrunOMell Interactive</h2>
+          <p class="section-sub" data-i18n="links_sub">
+            Слоты под ссылки студии и проектов: уже активные разделы открываются сразу, а будущие площадки легко подставить в одном массиве <code>STUDIO_LINKS</code> внутри скрипта.
+          </p>
+        </div>
+
+        <div class="links-grid" id="linksGrid"></div>
+        <div class="copy-hint" id="copyHint" style="margin-top: 10px;"></div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="road_kicker">План развития</div>
+          <h2 data-i18n="road_title">Дорожная карта Drunightly Chonor</h2>
+        </div>
+        <div class="roadmap-grid">
+          <div class="card">
+            <span class="step-badge" data-i18n="step_1_b">Этап 1 · Активно</span>
+            <h4 style="margin-bottom:6px;" data-i18n="step_1_t">Ядро и механики</h4>
+            <p style="color:var(--muted); font-size:0.9rem;" data-i18n="step_1_d">Базовый цикл боя, статуи, добыча ресурсов, управление юнитами и первые мемные архетипы.</p>
+          </div>
+          <div class="card">
+            <span class="step-badge" data-i18n="step_2_b">Этап 2 · В планах</span>
+            <h4 style="margin-bottom:6px;" data-i18n="step_2_t">Кампания и визуал</h4>
+            <p style="color:var(--muted); font-size:0.9rem;" data-i18n="step_2_d">Уровни Друнофоджии, анимации, эффекты, звук и полировка читаемости боя.</p>
+          </div>
+          <div class="card">
+            <span class="step-badge" data-i18n="step_3_b">Этап 3 · Скоро</span>
+            <h4 style="margin-bottom:6px;" data-i18n="step_3_t">Страница и плейтест</h4>
+            <p style="color:var(--muted); font-size:0.9rem;" data-i18n="step_3_d">Публикация страницы в Steam, сбор вишлистов и первые тесты с игроками.</p>
+          </div>
+          <div class="card">
+            <span class="step-badge" data-i18n="step_4_b">Этап 4 · Цель</span>
+            <h4 style="margin-bottom:6px;" data-i18n="step_4_t">Релиз и обновления</h4>
+            <p style="color:var(--muted); font-size:0.9rem;" data-i18n="step_4_d">Выход игры и дальнейшие сезоны с новыми юнитами и событиями.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section id="news">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="news_kicker">Дневник разработки</div>
+          <h2 data-i18n="news_title">Последние обновления</h2>
+        </div>
+        <div class="news-grid">
+          <article class="card news-card">
+            <div>
+              <div class="news-meta" data-i18n="n1_meta">Сайт и бренд</div>
+              <h4 style="margin-bottom:8px;" data-i18n="n1_title">Обновление страницы DrunOMell Interactive</h4>
+              <p style="color:var(--muted); font-size:0.92rem;" data-i18n="n1_short">
+                Перевели сайт на чёрно-белый стиль с золотыми акцентами, обновили сцену с человечками и добавили блок ссылок.
+              </p>
+            </div>
+            <button class="btn btn-secondary btn-small" type="button" onclick="openNewsModal('n1')" data-i18n="read_more">
+              Читать подробнее
+            </button>
+          </article>
+
+          <article class="card news-card">
+            <div>
+              <div class="news-meta" data-i18n="n2_meta">Drunightly Chonor</div>
+              <h4 style="margin-bottom:8px;" data-i18n="n2_title">Сборка механик и мемного лора</h4>
+              <p style="color:var(--muted); font-size:0.92rem;" data-i18n="n2_short">
+                Настраиваем баланс экономики, поведение войск и атмосферу Друнофоджии.
+              </p>
+            </div>
+            <button class="btn btn-secondary btn-small" type="button" onclick="openNewsModal('n2')" data-i18n="read_more">
+              Читать подробнее
+            </button>
+          </article>
+
+          <article class="card news-card">
+            <div>
+              <div class="news-meta" data-i18n="n3_meta">Впереди</div>
+              <h4 style="margin-bottom:8px;" data-i18n="n3_title">Больше материалов по мере готовности</h4>
+              <p style="color:var(--muted); font-size:0.92rem;" data-i18n="n3_short">
+                Кадры из игры, новые юниты и заметки о разработке будут появляться постепенно.
+              </p>
+            </div>
+            <button class="btn btn-secondary btn-small" type="button" onclick="openNewsModal('n3')" data-i18n="read_more">
+              Читать подробнее
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="faq_kicker">Вопросы и ответы</div>
+          <h2 data-i18n="faq_title">Частые вопросы</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="faq_1_q">Как добавить свои ссылки в блок «Ссылки DrunOMell Interactive»?</summary>
+            <p data-i18n="faq_1_a">Открой index.html, найди массив STUDIO_LINKS в теге &lt;script&gt; и пропиши нужные URL в поле url — карточки и кнопки подтянутся автоматически.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq_2_q">Где лежит маскот студии на сайте?</summary>
+            <p data-i18n="faq_2_a">Изображение подключено по относительному пути assets/studio-mascot.webp, чтобы сайт корректно работал на GitHub Pages в любом репозитории.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq_3_q">Когда выйдет Drunightly Chonor?</summary>
+            <p data-i18n="faq_3_a">Проект в активной разработке: сначала собираем базовые механики и мир Друнофоджии, затем оформим страницу в Steam и проведём плейтесты.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status -->
+    <section id="status">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="status_kicker">Статус</div>
+          <h2 data-i18n="status_title">Сейчас в разработке</h2>
+        </div>
+        <div class="status-box">
+          <p data-i18n="status_text">
+            Студия сосредоточена на разработке Drunightly Chonor и наполнении сайта. Публичные ссылки можно подключать по мере готовности страниц и каналов.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 DrunOMell Interactive</span>
+      <span data-i18n="footer_note">Независимая разработка · Drunightly Chonor</span>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="newsModal" onclick="closeNewsModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <h3 id="modalTitle"></h3>
+        <button class="close-btn" type="button" onclick="closeNewsModal()">✕</button>
+      </div>
+      <p id="modalBody" style="color: var(--muted); white-space: pre-line;"></p>
+    </div>
+  </div>
+
+  <script>
+    // Конфиг ссылок: укажи реальный URL (https://...) там, где ссылка уже готова
+    const STUDIO_LINKS = [
+      {
+        id: 'game_page',
+        badgeRu: 'Раздел сайта',
+        badgeEn: 'Site Section',
+        titleRu: 'Страница Drunightly Chonor',
+        titleEn: 'Drunightly Chonor Section',
+        descRu: 'Разбор механик, отрядов, мира Друнофоджии и интерактивная сцена.',
+        descEn: 'Mechanics, squads, Drunofogia world, and interactive scene.',
+        url: '#game',
+        external: false
+      },
+      {
+        id: 'roadmap_sec',
+        badgeRu: 'Раздел сайта',
+        badgeEn: 'Site Section',
+        titleRu: 'Дорожная карта',
+        titleEn: 'Development Roadmap',
+        descRu: 'Этапы от ядра механик и плейтеста до релиза игры.',
+        descEn: 'Stages from core mechanics and playtest to release.',
+        url: '#roadmap',
+        external: false
+      },
+      {
+        id: 'steam_slot',
+        badgeRu: 'Скоро · Слот ссылки',
+        badgeEn: 'Soon · Link Slot',
+        titleRu: 'Steam — Drunightly Chonor',
+        titleEn: 'Steam — Drunightly Chonor',
+        descRu: 'Слот под будущую страницу игры в Steam (впиши ссылку, когда появится).',
+        descEn: 'Slot for upcoming Steam store page (paste URL when ready).',
+        url: '',
+        external: true
+      },
+      {
+        id: 'channel_slot',
+        badgeRu: 'Скоро · Слот ссылки',
+        badgeEn: 'Soon · Link Slot',
+        titleRu: 'Видео / Канал студии',
+        titleEn: 'Studio Channel / Video',
+        descRu: 'Слот под ссылку на канал или ролик с геймплеем и тестами.',
+        descEn: 'Slot for channel or gameplay/devlog video link.',
+        url: '',
+        external: true
+      }
+    ];
+
+    let currentStance = 'attack';
+    let currentLang = 'ru';
+
+    function renderLinks() {
+      const grid = document.getElementById('linksGrid');
+      if (!grid) return;
+      grid.innerHTML = STUDIO_LINKS.map((item) => {
+        const isReady = Boolean(item.url && item.url.trim().length > 0);
+        const title = currentLang === 'ru' ? item.titleRu : item.titleEn;
+        const desc = currentLang === 'ru' ? item.descRu : item.descEn;
+        const badgeText = currentLang === 'ru' ? item.badgeRu : item.badgeEn;
+        const displayUrl = isReady
+          ? item.url
+          : (currentLang === 'ru' ? 'Ссылка ещё не добавлена' : 'URL not set yet');
+        const openLabel = currentLang === 'ru'
+          ? (isReady ? 'Открыть' : 'Пока пусто')
+          : (isReady ? 'Open' : 'Not set');
+        const copyLabel = currentLang === 'ru' ? 'Копировать' : 'Copy';
+
+        const actionBtn = isReady
+          ? `<a class="btn btn-primary btn-small" href="${item.url}"${item.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${openLabel}</a>`
+          : `<button class="btn btn-secondary btn-small" type="button" disabled style="opacity:0.55;cursor:not-allowed;">${openLabel}</button>`;
+
+        const copyBtn = isReady
+          ? `<button class="btn btn-secondary btn-small" type="button" onclick="copyLinkValue('${item.url.replace(/'/g, "\'")}')">${copyLabel}</button>`
+          : '';
+
+        return `
+          <div class="link-card">
+            <div>
+              <span class="link-badge${isReady ? '' : ' pending'}">${badgeText}</span>
+              <h4 style="margin-bottom:6px;">${title}</h4>
+              <p style="color:var(--muted); font-size:0.88rem;">${desc}</p>
+            </div>
+            <div>
+              <div class="link-url" style="margin-bottom:10px;">${displayUrl}</div>
+              <div class="link-actions">
+                ${actionBtn}
+                ${copyBtn}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyLinkValue(val) {
+      const hint = document.getElementById('copyHint');
+      const fullVal = val.startsWith('#') ? window.location.href.split('#')[0] + val : val;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullVal).then(() => {
+          hint.textContent = currentLang === 'ru'
+            ? `Скопировано: ${fullVal}`
+            : `Copied: ${fullVal}`;
+        }).catch(() => {
+          hint.textContent = fullVal;
+        });
+      } else {
+        hint.textContent = fullVal;
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + target).classList.add('active');
+      });
+    });
+
+    const stanceTexts = {
+      ru: {
+        attack: 'Режим «Атака»: человечки-бойцы выдвигаются вперёд к вражеской статуе, а копатель добывает ресурсы.',
+        defend: 'Режим «Оборона»: человечки сдвигаются ближе к своей статуе, чтобы встретить натиск у базы.',
+        mine: 'Режим «Экономика»: упор на добычу руды — человечки держатся подальше от передовой.'
+      },
+      en: {
+        attack: 'Attack stance: stickman fighters push toward the enemy statue while the miner gathers ore.',
+        defend: 'Defend stance: stickmen pull back closer to your statue to hold the line near base.',
+        mine: 'Economy stance: focus on mining ore while keeping fighters back from heavy clashes.'
+      }
+    };
+
+    const stancePositions = {
+      attack: {
+        miner: 'translate(245, 118)',
+        f1: 'translate(470, 118)',
+        f2: 'translate(530, 118)',
+        enemy: 'translate(615, 118)'
+      },
+      defend: {
+        miner: 'translate(220, 118)',
+        f1: 'translate(165, 118)',
+        f2: 'translate(210, 118)',
+        enemy: 'translate(520, 118)'
+      },
+      mine: {
+        miner: 'translate(255, 118)',
+        f1: 'translate(285, 118)',
+        f2: 'translate(325, 118)',
+        enemy: 'translate(635, 118)'
+      }
+    };
+
+    function applyStance(stance) {
+      currentStance = stance;
+      document.querySelectorAll('.stance-btn').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-stance') === stance);
+      });
+      const pos = stancePositions[stance];
+      document.getElementById('stickMiner').setAttribute('transform', pos.miner);
+      document.getElementById('stickFighter1').setAttribute('transform', pos.f1);
+      document.getElementById('stickFighter2').setAttribute('transform', pos.f2);
+      document.getElementById('stickEnemy').setAttribute('transform', pos.enemy);
+      document.getElementById('stanceHint').textContent = stanceTexts[currentLang][stance];
+    }
+
+    document.querySelectorAll('.stance-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyStance(btn.getAttribute('data-stance')));
+    });
+
+    const newsData = {
+      ru: {
+        n1: {
+          title: 'Обновление страницы DrunOMell Interactive',
+          body: 'Сайт переведён на чёрно-белую тему с золотыми акцентами и дополнен новыми разделами.
+
+• Добавлен блок ссылок со слотами под будущие площадки.
+• Расширена карточка Drunightly Chonor и добавлен блок FAQ.
+• Сохранена интерактивная сцена с человечками и статуями.'
+        },
+        n2: {
+          title: 'Сборка механик и мемного лора',
+          body: 'Работа над Drunightly Chonor строится вокруг сочетания классической 2D-стратегии со статуями и абсурдного юмора Друнофоджии.
+
+По мере готовности сюда будут добавляться новые заметки о балансе, отрядах и этапах кампании.'
+        },
+        n3: {
+          title: 'Больше материалов по мере готовности',
+          body: 'Сейчас главный фокус на сборке игры и её механик.
+
+Скриншоты, новые детали мира Друнофоджии и ссылки на площадки проекта появятся на сайте позже.'
+        }
+      },
+      en: {
+        n1: {
+          title: 'DrunOMell Interactive Page Update',
+          body: 'The site now uses a black-and-white look with gold accents and expanded sections.
+
+• Added a links hub with slots for upcoming project pages.
+• Expanded Drunightly Chonor details and added an FAQ.
+• Kept the interactive stickman and statue scene.'
+        },
+        n2: {
+          title: 'Mechanics & Meme Lore in Progress',
+          body: 'Drunightly Chonor combines classic 2D statue-defense/attack strategy with the absurd humor of Drunofogia.
+
+More notes on balance, units, and campaign stages will appear as milestones land.'
+        },
+        n3: {
+          title: 'More Materials Coming Later',
+          body: 'Right now the main focus is building the game and its mechanics.
+
+Screenshots, lore details from Drunofogia, and project links will be added later.'
+        }
+      }
+    };
+
+    function openNewsModal(key) {
+      const item = newsData[currentLang][key];
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalBody').textContent = item.body;
+      document.getElementById('newsModal').classList.add('open');
+    }
+
+    function closeNewsModal(e) {
+      if (!e || e.target.id === 'newsModal') {
+        document.getElementById('newsModal').classList.remove('open');
+      }
+    }
+
+    const i18n = {
+      en: {
+        nav_about: 'About',
+        nav_game: 'Drunightly Chonor',
+        nav_links: 'Links',
+        nav_roadmap: 'Roadmap',
+        nav_news: 'News',
+        nav_faq: 'FAQ',
+        hero_eyebrow: 'Independent Game Studio',
+        hero_title: 'DrunOMell Interactive — worlds, memes, and tactics from Drunofogia.',
+        hero_lead: 'A small indie studio crafting quirky games, meme humor, and original worlds. Flagship project in development: 2D strategy Drunightly Chonor set in Drunofogia.',
+        cta_game: 'Explore Drunightly Chonor',
+        cta_links: 'Links Hub',
+        tag_genre: '2D Strategy',
+        tag_universe: 'Drunofogia Universe',
+        mascot_caption: 'DrunOMell Interactive Studio Mascot',
+        about_kicker: 'Who We Are',
+        about_title: 'About DrunOMell Interactive',
+        about_p1: 'Hi! This is a small indie studio from Russia building original games, testing unconventional mechanics, writing code, and shaping meme lore.',
+        about_p2: 'The main goal right now is bringing Drunightly Chonor to a solid playable state, sharing real development progress, and growing the world of Drunofogia.',
+        stat_1: 'Flagship genre',
+        stat_2: 'Languages',
+        stat_3: 'Active build',
+        lbl_format: 'Format',
+        val_format: 'Independent Indie Studio',
+        lbl_focus: 'Focus',
+        val_focus: '2D Strategy · Memes · Gamedev',
+        lbl_flagship: 'Flagship',
+        game_kicker: 'Flagship Project',
+        game_sub: 'A meme 2D strategy inspired by classic statue battles and resource management in the Drunofogia universe.',
+        game_card_title: 'Statue Warfare & Drunofogia Absurdity',
+        game_card_desc: 'Manage your economy, switch army stances, assemble meme squads, and defend your statue against rival pushes.',
+        game_status: 'In Development · Steam Soon',
+        tab_tactics: 'Tactics & Stances',
+        tab_units: 'Meme Squads',
+        tab_world: 'World of Drunofogia',
+        tab_tech: 'Build & Engine',
+        tac_1_t: 'Resource Economy',
+        tac_1_d: 'Balance gathering speed and army production so you do not fall behind early.',
+        tac_2_t: 'Army Commands',
+        tac_2_d: 'Switch troop behavior between resource focus, statue defense, and full assault.',
+        tac_3_t: 'Statue Showdowns',
+        tac_3_d: 'Every match is a race of tempo: break the enemy line and topple their statue first.',
+        unit_1_t: 'Workers / Diggers',
+        unit_1_d: 'Economic backbone that hauls resources and retreats when heavy trouble arrives.',
+        unit_2_t: 'Frontline & Ranged',
+        unit_2_d: 'Meme brawlers, archers, and shieldbearers—each with distinct roles and attitude.',
+        unit_3_t: 'Heavy Units & Bosses',
+        unit_3_d: 'High-cost powerhouses and quirky foes capable of flipping a long battle.',
+        world_1_t: 'Drunofogia',
+        world_1_d: 'An absurd universe full of inside jokes, factions, seasons, and stories told through battles.',
+        world_2_t: 'Campaign & Seasons',
+        world_2_d: 'Progressive stages with fresh modifiers, rivals, and meme encounters.',
+        tech_1_t: 'Godot Architecture',
+        tech_1_d: 'Modular unit, statue, and economy scenes make adding squads and tuning balance fast.',
+        tech_2_t: '2D Combat Readability',
+        tech_2_d: 'Clear silhouettes on the front line, clear stance commands, and snappy combat feedback.',
+        arena_title: 'Project Scene Example — Stickmen & Drunofogia Statues',
+        stance_attack: 'Attack',
+        stance_attack_desc: 'Attack stance: stickman fighters push toward the enemy statue while the miner gathers ore.',
+        stance_defend: 'Defend',
+        stance_mine: 'Economy',
+        sc_1_n: 'Stickman Miner',
+        sc_1_r: 'Gathers ore for economy',
+        sc_2_n: 'Stickman Fighter',
+        sc_2_r: 'Advances in line & strikes',
+        sc_3_n: 'Stickman Shield',
+        sc_3_r: 'Holds the line & statue',
+        links_kicker: 'Navigation & Slots',
+        links_title: 'DrunOMell Interactive Links',
+        links_sub: 'Slots for studio and project links: ready sections work right away, and upcoming URLs can be dropped into STUDIO_LINKS inside the script.',
+        road_kicker: 'Development Plan',
+        road_title: 'Drunightly Chonor Roadmap',
+        step_1_b: 'Stage 1 · Active',
+        step_1_t: 'Core & Mechanics',
+        step_1_d: 'Core battle loop, statues, resource gathering, unit control, and first meme archetypes.',
+        step_2_b: 'Stage 2 · Planned',
+        step_2_t: 'Campaign & Visuals',
+        step_2_d: 'Drunofogia stages, animations, VFX, audio, and combat readability polish.',
+        step_3_b: 'Stage 3 · Upcoming',
+        step_3_t: 'Store Page & Playtest',
+        step_3_d: 'Launching the Steam page, gathering wishlists, and running early player tests.',
+        step_4_b: 'Stage 4 · Goal',
+        step_4_t: 'Release & Updates',
+        step_4_d: 'Game launch followed by seasonal updates, new units, and events.',
+        news_kicker: 'Devlog',
+        news_title: 'Latest Updates',
+        n1_meta: 'Site & Brand',
+        n1_title: 'DrunOMell Interactive Page Update',
+        n1_short: 'Switched to black-and-white with gold accents, updated the stickman scene, and added a links block.',
+        n2_meta: 'Drunightly Chonor',
+        n2_title: 'Mechanics & Meme Lore in Progress',
+        n2_short: 'Tuning economy pacing, unit behavior, and the atmosphere of Drunofogia.',
+        n3_meta: 'Upcoming',
+        n3_title: 'More Materials Coming Later',
+        n3_short: 'Gameplay frames, new units, and development notes will arrive gradually.',
+        read_more: 'Read more',
+        faq_kicker: 'Q&A',
+        faq_title: 'Frequently Asked Questions',
+        faq_1_q: 'How do I add my own URLs to the Links block?',
+        faq_1_a: 'Open index.html, find the STUDIO_LINKS array inside &lt;script&gt;, and paste your URLs into the url fields—cards and buttons update automatically.',
+        faq_2_q: 'Where is the studio mascot loaded from?',
+        faq_2_a: 'It uses the relative path assets/studio-mascot.webp so it works cleanly on GitHub Pages across repositories.',
+        faq_3_q: 'When will Drunightly Chonor release?',
+        faq_3_a: 'In active development: building core mechanics and the Drunofogia world first, then Steam store page and playtests.',
+        status_kicker: 'Status',
+        status_title: 'In Active Development',
+        status_text: 'Focus is on developing Drunightly Chonor and building out the site. Public links can be plugged in as pages and channels go live.',
+        footer_note: 'Indie Game Dev · Drunightly Chonor'
+      }
+    };
+
+    const ruBackup = {};
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      ruBackup[el.getAttribute('data-i18n')] = el.innerHTML;
+    });
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      const btn = document.getElementById('langToggle');
+      if (currentLang === 'ru') {
+        currentLang = 'en';
+        btn.textContent = 'RU';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (i18n.en[key]) el.innerHTML = i18n.en[key];
+        });
+      } else {
+        currentLang = 'ru';
+        btn.textContent = 'EN';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (ruBackup[key]) el.innerHTML = ruBackup[key];
+        });
+      }
+      applyStance(currentStance);
+      renderLinks();
+    });
+
+    renderLinks();
+  </script>
+</body>
+</html>
